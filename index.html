@@ -82,19 +82,21 @@ figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere}
 #list.f-dash .face{background:#fff;border:0;border-radius:50%;padding:6%;outline:3px dashed var(--fc);outline-offset:4px}
 #list.f-dash .faces.one .face{border-radius:12px;padding:8px;height:calc(50cqw - 12px)}
 #list.f-hard{padding-top:18px}
-#list.f-hard .genre{left:50%;right:auto;top:-15px;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;background:#fff;color:#35251f;border:1px solid var(--fc);border-radius:999px;padding:3px 28px;font-size:15px;box-shadow:4px 4px 0 var(--fc)}
+#list.f-hard .genre{top:-15px;background:#fff;color:#35251f;border:1px solid var(--fc);border-radius:999px;padding:3px 28px;font-size:15px;box-shadow:4px 4px 0 var(--fc)}
 .row.side{flex-wrap:wrap;column-gap:8px;row-gap:2px;align-items:baseline}
 .side .dots{align-self:center}
 .side h2{font-size:21px}
 .side .names{margin-left:auto;font:700 15px var(--head);color:#999;text-align:right;overflow-wrap:anywhere;min-width:0}
 .sub{display:flex;justify-content:flex-end}
+#list .genre{width:max-content;max-width:90%;text-align:center}
+#list.gc .genre{left:50%;right:auto;transform:translateX(-50%)}
 </style>
 </head>
 <body>
 <main>
 <header><h1>페어 정리틀</h1><button id="png">PNG로 저장</button><button class="main" id="add">페어 추가</button></header>
 <div class="ctrl"><div class="seg" id="seg" role="group" aria-label="정렬"><button type="button" data-l="h">좌우 (가로)</button><button type="button" data-l="v">상하 (세로)</button></div>
-<div class="seg" id="cols" role="group" aria-label="열 수"><button type="button" data-c="2">2열</button><button type="button" data-c="3">3열</button><button type="button" data-c="4">4열</button></div><div class="seg" id="frame" role="group" aria-label="테두리"><button type="button" data-f="soft">그림자</button><button type="button" data-f="hard">대각선</button><button type="button" data-f="dash">점선</button><button type="button" data-f="none">없음</button></div><div class="seg" id="names" role="group" aria-label="캐릭터 이름 위치"><button type="button" data-n="below">이름: 이미지 아래</button><button type="button" data-n="side">이름: 페어명 옆</button></div><label class="pick" id="sclabel">테두리 색<input type="color" id="sc"></label></div>
+<div class="seg" id="cols" role="group" aria-label="열 수"><button type="button" data-c="2">2열</button><button type="button" data-c="3">3열</button><button type="button" data-c="4">4열</button></div><div class="seg" id="frame" role="group" aria-label="테두리"><button type="button" data-f="soft">그림자</button><button type="button" data-f="hard">대각선</button><button type="button" data-f="dash">점선</button><button type="button" data-f="none">없음</button></div><div class="seg" id="names" role="group" aria-label="캐릭터 이름 위치"><button type="button" data-n="below">이름: 이미지 아래</button><button type="button" data-n="side">이름: 페어명 옆</button></div><div class="seg" id="gpos" role="group" aria-label="장르명 위치"><button type="button" data-g="center">장르명: 중앙</button><button type="button" data-g="right">장르명: 오른쪽</button></div><label class="pick" id="sclabel">테두리 색<input type="color" id="sc"></label></div>
 <nav class="bar" id="filters" aria-label="장르"></nav>
 <p id="msg" role="status"></p>
 <div id="list"></div>
@@ -112,15 +114,16 @@ figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere}
 <script>
 const $=id=>document.getElementById(id),KEY='pairs-v1',FIELDS=['genre','title','intro','credit','c1','c2'];
 const BASE={genre:'',title:'',intro:'',credit:'',solo:false,c1:'#f7cac9',c2:'#d9d2e9'};
-let pairs=[],layout='g',cols=3,frame='soft',colors={soft:'#a0a0a0',hard:'#827a75',dash:'#ffb3c1'},filter='',draft,delId,namePos='below';
-try{const d=JSON.parse(localStorage.getItem(KEY));pairs=d?.pairs||[];layout=d?.layout||'g';cols=d?.cols||3;namePos=d?.namePos||'below';frame=d?.frame||(d?.son===false?'none':'soft');colors={...colors,...(d?.sc?{soft:d.sc}:{}),...d?.colors}}catch(e){}
-function store(){try{localStorage.setItem(KEY,JSON.stringify({pairs,layout,cols,frame,colors,namePos}));$('msg').textContent=''}catch(e){$('msg').textContent='저장하지 못했어요. 저장 공간이 찼거나 막혀 있어서, 창을 닫으면 방금 바꾼 내용이 사라져요.'}}
+let pairs=[],layout='g',cols=3,frame='soft',colors={soft:'#a0a0a0',hard:'#827a75',dash:'#ffb3c1'},filter='',draft,delId,namePos='below',genrePos={soft:'right',hard:'center',dash:'right',none:'right'};
+try{const d=JSON.parse(localStorage.getItem(KEY));pairs=d?.pairs||[];layout=d?.layout||'g';cols=d?.cols||3;namePos=d?.namePos||'below';genrePos={...genrePos,...d?.genrePos};frame=d?.frame||(d?.son===false?'none':'soft');colors={...colors,...(d?.sc?{soft:d.sc}:{}),...d?.colors}}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify({pairs,layout,cols,frame,colors,namePos,genrePos}));$('msg').textContent=''}catch(e){$('msg').textContent='저장하지 못했어요. 저장 공간이 찼거나 막혀 있어서, 창을 닫으면 방금 바꾼 내용이 사라져요.'}}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function btn(text,fn){const b=el('button','',text);b.type='button';b.onclick=fn;return b}
 function place(i,f){i.style.objectPosition=i.style.transformOrigin=f.x+'% '+f.y+'%';i.style.transform='scale('+f.z+')'}
 function face(f){const d=el('div','face');if(f.src){const i=el('img');i.src=f.src;i.alt=f.name||'얼굴';place(i,f);d.append(i)}return d}
 function paint(){
-  const list=$('list');list.className=layout+' f-'+frame;
+  const list=$('list');list.className=layout+' f-'+frame+(genrePos[frame]==='center'?' gc':'');
+  for(const b of $('gpos').children)b.setAttribute('aria-pressed',b.dataset.g===genrePos[frame]);
   list.style.setProperty('--fc',colors[frame]||'transparent');
   $('sclabel').hidden=frame==='none';if(colors[frame])$('sc').value=colors[frame];
   for(const b of $('frame').children)b.setAttribute('aria-pressed',b.dataset.f===frame);
@@ -180,6 +183,7 @@ $('cancel').onclick=()=>$('dlg').close();
 $('save').onclick=()=>{FIELDS.forEach(k=>draft[k]=$(k).value.trim());draft.solo=$('solo').checked;const i=pairs.findIndex(p=>p.id===draft.id);if(i<0){pairs.push(draft);filter=''}else pairs[i]=draft;$('dlg').close();store();render()};
 for(const b of $('seg').children)b.onclick=()=>{layout=b.dataset.l;store();render()};
 for(const b of $('names').children)b.onclick=()=>{namePos=b.dataset.n;store();render()};
+for(const b of $('gpos').children)b.onclick=()=>{genrePos[frame]=b.dataset.g;paint();store()};
 for(const b of $('cols').children)b.onclick=()=>{cols=+b.dataset.c;layout='g';store();render()};
 for(const b of $('frame').children)b.onclick=()=>{frame=b.dataset.f;paint();store()};
 $('sc').oninput=e=>{colors[frame]=e.target.value;paint()};
