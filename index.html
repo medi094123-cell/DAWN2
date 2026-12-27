@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>페어 정리틀</title>
+<title>페어 정리함</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 @font-face{font-family:Paperlogy;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -190,7 +190,12 @@ $('png').onclick=async()=>{
   if(!cards.length){$('msg').textContent='저장할 페어가 없어요. 먼저 페어를 추가해 주세요.';return}
   await document.fonts.ready;
   const nodes=cards.flatMap(c=>[...c.querySelectorAll('*')].filter(e=>!e.closest('.acts')));
-  const rs=nodes.map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height),P=32;
+  // 확대한 이미지는 잘려서 안 보이는 부분이 있으니 범위 계산에서 빼고, 점선·그림자가 튀어나온 만큼은 더한다
+  const P=32,rs=nodes.filter(e=>e.tagName!=='IMG').flatMap(e=>{
+    const r=e.getBoundingClientRect();if(!r.width||!r.height)return [];
+    const cs=getComputedStyle(e),o=cs.outlineStyle==='dashed'?parseFloat(cs.outlineWidth)+parseFloat(cs.outlineOffset):0;
+    const d=frame!=='hard'?0:e.classList.contains('faces')?9:e.classList.contains('genre')?4:0;
+    return [{left:r.left-o,top:r.top-o,right:r.right+Math.max(o,d),bottom:r.bottom+Math.max(o,d)}]});
   const x0=Math.min(...rs.map(r=>r.left))-P,y0=Math.min(...rs.map(r=>r.top))-P;
   const w=Math.max(...rs.map(r=>r.right))+P-x0,h=Math.max(...rs.map(r=>r.bottom))+P-y0;
   const k=Math.min(2,16000/Math.max(w,h),Math.sqrt(16e6/(w*h)));
