@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>페어 정리함</title>
+<title>페어 정리틀</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 @font-face{font-family:Paperlogy;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -84,9 +84,7 @@ figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere}
 #list.f-hard{padding-top:18px}
 #list.f-hard .genre{left:50%;right:auto;top:-15px;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;background:#fff;color:#35251f;border:1px solid var(--fc);border-radius:999px;padding:3px 28px;font-size:15px;box-shadow:4px 4px 0 var(--fc)}
 .row.side{flex-wrap:wrap;column-gap:8px;row-gap:2px}
-.side svg{width:19px;height:19px;flex:none;fill:currentColor}
-.side b{font:700 21px var(--head)}
-.side h2{font-size:15px;color:#999}
+.side h2{font-size:21px}
 .side .names{margin-left:auto;font:700 15px var(--head);color:#999;text-align:right;overflow-wrap:anywhere;min-width:0}
 .sub{display:flex;justify-content:flex-end}
 </style>
@@ -120,11 +118,6 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function btn(text,fn){const b=el('button','',text);b.type='button';b.onclick=fn;return b}
 function place(i,f){i.style.objectPosition=i.style.transformOrigin=f.x+'% '+f.y+'%';i.style.transform='scale('+f.z+')'}
 function face(f){const d=el('div','face');if(f.src){const i=el('img');i.src=f.src;i.alt=f.name||'얼굴';place(i,f);d.append(i)}return d}
-function icon(){
-  const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');
-  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
-  p.setAttribute('d','M5 21.5L7.5 16C3.5 14.5 1 12 1 9c0-4 3-6.5 6.5-6.5 1.2 0 2.3.3 3.2.9.4-1.2 2.2-1.2 2.6 0 .9-.6 2-.9 3.2-.9C20 2.500 23 5 23 9c0 3-2.5 5.5-6.5 7l2.500 5.500c-2 .8-3.500-.5-4.500-.5h-5c-1 0-2.500 1.300-4.500.5Z');
-  s.append(p);return s}
 function paint(){
   const list=$('list');list.className=layout+' f-'+frame;
   list.style.setProperty('--fc',colors[frame]||'transparent');
@@ -148,7 +141,7 @@ function render(){
     const credit=p.credit?el('span','credit','© '+p.credit):null;let sub=null;
     if(namePos==='side'){
       row.classList.add('side');
-      row.append(icon(),el('b','','PAIR'),el('h2','',p.title||'페어 이름'),dots);
+      row.append(el('h2','',p.title||'페어 이름'),dots);
       const names=p.faces.slice(0,p.solo?1:2).map(f=>(f.name||'').trim()).filter(Boolean).join(' X ');
       if(names)row.append(el('span','names',names));
       if(credit){sub=el('div','sub');sub.append(credit)}
@@ -214,7 +207,6 @@ $('png').onclick=async()=>{
       const W=e.offsetWidth,H=e.offsetHeight,f=Math.min(W/e.naturalWidth,H/e.naturalHeight),dw=e.naturalWidth*f,dh=e.naturalHeight*f,[px,py]=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100);
       g.drawImage(e,b.left+il+(W-dw)*px*z+o[0]*(1-z),b.top+it+(H-dh)*py*z+o[1]*(1-z),dw*z,dh*z);g.restore();continue;
     }
-    if(e.tagName==='svg'){g.save();g.translate(r.left,r.top);g.scale(r.width/24,r.height/24);g.fillStyle=cs.color;g.fill(new Path2D(e.firstChild.getAttribute('d')));g.restore();continue}
     const off=frame!=='hard'?0:e.classList.contains('faces')?9:e.classList.contains('genre')?4:0;
     if(off){g.save();g.fillStyle=colors.hard;box(new DOMRect(r.left+off,r.top+off,r.width,r.height),rad(cs,r));g.fill();g.restore()}
     if(cs.backgroundColor!=='rgba(0, 0, 0, 0)'){g.save();if(e.classList.contains('faces')&&frame==='soft'){g.shadowColor=colors.soft+'80';g.shadowBlur=14*k;g.shadowOffsetY=3*k}g.fillStyle=cs.backgroundColor;box(r,rad(cs,r));g.fill();g.restore()}
