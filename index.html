@@ -30,7 +30,6 @@ button[aria-pressed=true]{background:var(--box);color:var(--ink)}
 h2{font:700 17px var(--head);margin:0;overflow-wrap:anywhere}
 .dots{display:flex;flex:none}
 .dots i{width:12px;height:12px}
-.credit{margin-left:auto;color:var(--sub);font-size:12px;text-align:right}
 p.intro{margin:2px 0 0;color:var(--sub);white-space:pre-wrap;overflow-wrap:anywhere}
 .acts{text-align:right;font-size:12px}
 dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(600px,94vw);padding:20px}
@@ -87,7 +86,6 @@ figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere}
 .side .dots{align-self:center}
 .side h2{font-size:21px}
 .side .names{margin-left:auto;font:700 15px var(--head);color:#999;text-align:right;overflow-wrap:anywhere;min-width:0}
-.sub{display:flex;justify-content:flex-end}
 #list .genre{width:max-content;max-width:90%;text-align:center}
 #list.gc .genre{left:50%;right:auto;transform:translateX(-50%)}
 </style>
@@ -107,13 +105,12 @@ figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere}
 <label>장르명<input id="genre" list="genres"></label><datalist id="genres"></datalist>
 <label>페어명<input id="title"></label>
 <label>간단 소개<textarea id="intro" rows="2"></textarea></label>
-<label>크레딧 (선택)<input id="credit"></label>
 <div class="trio"><label>상징색 1<input type="color" id="c1"></label><label>상징색 2<input type="color" id="c2"></label></div>
 <div class="end"><button id="cancel">취소</button><button class="main" id="save">저장</button></div>
 </dialog>
 <script>
-const $=id=>document.getElementById(id),KEY='pairs-v1',FIELDS=['genre','title','intro','credit','c1','c2'];
-const BASE={genre:'',title:'',intro:'',credit:'',solo:false,c1:'#f7cac9',c2:'#d9d2e9'};
+const $=id=>document.getElementById(id),KEY='pairs-v1',FIELDS=['genre','title','intro','c1','c2'];
+const BASE={genre:'',title:'',intro:'',solo:false,c1:'#f7cac9',c2:'#d9d2e9'};
 let pairs=[],layout='g',cols=3,frame='soft',colors={soft:'#a0a0a0',hard:'#827a75',dash:'#ffb3c1'},filter='',draft,delId,namePos='below',genrePos={soft:'right',hard:'center',dash:'right',none:'right'};
 try{const d=JSON.parse(localStorage.getItem(KEY));pairs=d?.pairs||[];layout=d?.layout||'g';cols=d?.cols||3;namePos=d?.namePos||'below';genrePos={...genrePos,...d?.genrePos};frame=d?.frame||(d?.son===false?'none':'soft');colors={...colors,...(d?.sc?{soft:d.sc}:{}),...d?.colors}}catch(e){}
 function store(){try{localStorage.setItem(KEY,JSON.stringify({pairs,layout,cols,frame,colors,namePos,genrePos}));$('msg').textContent=''}catch(e){$('msg').textContent='저장하지 못했어요. 저장 공간이 찼거나 막혀 있어서, 창을 닫으면 방금 바꾼 내용이 사라져요.'}}
@@ -142,17 +139,15 @@ function render(){
     const p={...BASE,...raw},card=el('article'),top=el('div','top'),faces=el('div','faces'),row=el('div','row'),dots=el('span','dots'),acts=el('div','acts');
     faces.classList.toggle('one',p.solo);p.faces.slice(0,p.solo?1:2).forEach(f=>{const g=el('figure');g.append(face(f));if(namePos==='below'&&pairs.some(q=>q.faces.slice(0,q.solo?1:2).some(x=>x.name)))g.append(el('figcaption','',f.name||'\u00a0'));faces.append(g)});top.append(faces);
     [p.c1,p.c2].forEach(c=>{const i=el('i');i.style.background=c;dots.append(i)});
-    const credit=p.credit?el('span','credit','© '+p.credit):null;let sub=null;
     if(namePos==='side'){
       row.classList.add('side');
       row.append(el('h2','',p.title||'페어 이름'),dots);
       const names=p.faces.slice(0,p.solo?1:2).map(f=>(f.name||'').trim()).filter(Boolean).join(' X ');
       if(names)row.append(el('span','names',names));
-      if(credit){sub=el('div','sub');sub.append(credit)}
-    }else{row.append(el('h2','',p.title||'페어 이름'),dots);if(credit)row.append(credit)}
+    }else{row.append(el('h2','',p.title||'페어 이름'),dots)}
     acts.append(btn('수정',()=>open(raw)),btn(delId===p.id?'한 번 더 누르면 삭제':'삭제',()=>{if(delId===p.id){pairs=pairs.filter(x=>x!==raw);delId=null;store()}else delId=p.id;render()}));
     if(p.genre)top.append(el('span','genre',p.genre));
-    card.append(top,row,...(sub?[sub]:[]),el('p','intro',p.intro),acts);return card}));
+    card.append(top,row,el('p','intro',p.intro),acts);return card}));
   if(!pairs.length)$('list').append(el('p','','아직 페어가 없어요. ‘페어 추가’를 눌러 첫 페어를 넣어 보세요.'));
 }
 function open(p){
