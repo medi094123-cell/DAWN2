@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>페어 정리틀</title>
+<title>페어 정리함</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 @font-face{font-family:Paperlogy;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -88,11 +88,13 @@ figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere}
 .side .names{margin-left:auto;font:700 15px var(--head);color:#999;text-align:right;overflow-wrap:anywhere;min-width:0}
 #list .genre{width:max-content;max-width:90%;text-align:center}
 #list.gc .genre{left:50%;right:auto;transform:translateX(-50%)}
+#list.f-soft:has(.genre) .top,#list.f-dash:has(.genre) .top{padding-top:40px}
+#list.f-soft .genre,#list.f-dash .genre{top:0}
 </style>
 </head>
 <body>
 <main>
-<header><h1>페어 정리틀</h1><button id="png">PNG로 저장</button><button class="main" id="add">페어 추가</button></header>
+<header><h1>페어 정리함</h1><button id="png">PNG로 저장</button><button class="main" id="add">페어 추가</button></header>
 <div class="ctrl"><div class="seg" id="seg" role="group" aria-label="정렬"><button type="button" data-l="h">좌우 (가로)</button><button type="button" data-l="v">상하 (세로)</button></div>
 <div class="seg" id="cols" role="group" aria-label="열 수"><button type="button" data-c="2">2열</button><button type="button" data-c="3">3열</button><button type="button" data-c="4">4열</button></div><div class="seg" id="frame" role="group" aria-label="테두리"><button type="button" data-f="soft">그림자</button><button type="button" data-f="hard">대각선</button><button type="button" data-f="dash">점선</button><button type="button" data-f="none">없음</button></div><div class="seg" id="names" role="group" aria-label="캐릭터 이름 위치"><button type="button" data-n="below">이름: 이미지 아래</button><button type="button" data-n="side">이름: 페어명 옆</button></div><div class="seg" id="gpos" role="group" aria-label="장르명 위치"><button type="button" data-g="center">장르명: 중앙</button><button type="button" data-g="right">장르명: 오른쪽</button></div><label class="pick" id="sclabel">테두리 색<input type="color" id="sc"></label></div>
 <nav class="bar" id="filters" aria-label="장르"></nav>
