@@ -227,7 +227,7 @@ function render(){
     if(frame==='tall'){
       const cap=el('div','cap');cap.append(el('small','',p.genre),el('b','',p.faces[0].name||'캐릭터 이름'));
       top.append(el('i','shade'),cap);
-      row.className='row side';row.replaceChildren(el('h2','','['+(p.title||'페어명')+']'),el('span','names',(!p.solo&&p.faces[1]?.name)||'캐릭터 이름'));
+      row.className='row side';row.replaceChildren(el('h2','','['+(p.title||'페어명')+']'),dots);
       if(n%cols===0)card.style.setProperty('--start',Math.floor(n/cols)%2?2:1);
     }else if(p.genre){const tag=el('span','genre'),bar=el('i','gbar');tag.append(bar,p.genre);top.append(tag)}
     card.append(top,row,el('p','intro',p.intro),acts);return card}));
