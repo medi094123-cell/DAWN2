@@ -281,7 +281,7 @@ for(const b of $('shape').children)b.onclick=()=>{softShape=b.dataset.h;store();
 for(const b of $('spos').children)b.onclick=()=>{softPos=b.dataset.p;paint();store()};
 for(const b of $('gstyle').children)b.onclick=()=>{genreStyle=b.dataset.s;paint();store()};
 for(const b of $('cols').children)b.onclick=()=>{cols=+b.dataset.c;layout='g';store();render()};
-for(const b of $('frame').children)b.onclick=()=>{frame=b.dataset.f;if(frame==='wide')layout='v';if(frame==='tall'){layout='g';cols=5}store();render()};
+for(const b of $('frame').children)b.onclick=()=>{frame=b.dataset.f;store();render()};
 $('sc').oninput=e=>{colors[frame]=e.target.value;paint()};
 $('sc').onchange=store;
 // 화면에 보이는 배치를 그대로 캔버스에 옮겨 그린다
