@@ -169,9 +169,6 @@ figcaption{font:700 15px var(--head)}
 .slot:has(>#seg){min-width:220px}
 #seg button{flex:1;justify-content:center}
 .seg button[aria-pressed=true]{font-weight:500;text-shadow:.4px 0 0 currentColor}
-/* 가로 배너는 두 번째 칸에 이름 입력만 남긴다 */
-.edit.one[data-f=wide]>div+div{display:block}
-.edit[data-f=wide]>div+div>:not(:last-child){display:none}
 </style>
 </head>
 <body>
@@ -241,7 +238,7 @@ function render(){
   $('genres').replaceChildren(...genres.map(g=>new Option(g)));
   $('list').replaceChildren(...pairs.filter(p=>!filter||p.genre===filter).map((raw,n)=>{
     const p={...BASE,...raw},card=el('article'),top=el('div','top'),faces=el('div','faces'),row=el('div','row'),dots=el('span','dots'),acts=el('div','acts');
-    const side=namePos==='side'||frame==='wide'||isRound(),banner=frame==='wide'||frame==='tall',one=banner||p.solo,shown=p.faces.slice(0,p.solo&&frame!=='wide'?1:2);
+    const side=namePos==='side'||frame==='wide'||isRound(),banner=frame==='wide'||frame==='tall',one=banner||p.solo,shown=p.faces.slice(0,one?1:2);
     faces.classList.toggle('one',one);
     p.faces.slice(0,one?1:2).forEach(f=>{const g=el('figure');g.append(face(f));if(frame!=='tall'&&!isRound()&&namePos==='below'&&pairs.some(q=>q.faces.slice(0,q.solo?1:2).some(x=>x.name)))g.append(el('figcaption','',f.name||'\u00a0'));faces.append(g)});
     top.append(faces,el('i','fade'));
@@ -263,7 +260,7 @@ function open(p){
   FIELDS.forEach(k=>$(k).value=draft[k]);$('solo').checked=draft.solo;$('nodots').checked=draft.nodots;$('trio').style.display=draft.nodots?'none':'';const banner=frame==='wide'||frame==='tall';$('sololabel').hidden=banner;$('edit').classList.toggle('one',banner||draft.solo);$('edit').dataset.f=frame;$('edit').dataset.round=isRound()?1:0;
   $('edit').replaceChildren(...draft.faces.map((f,n)=>{
     const box=el('div'),view=face(f),file=el('input'),zoom=el('input'),name=el('input');
-    name.placeholder='캐릭터 이름 '+(n+1);name.setAttribute('aria-label',name.placeholder);name.value=f.name||'';name.oninput=()=>f.name=name.value;
+    name.placeholder=banner?'두 명을 쓰려면 ‘A x B’처럼 한 번에 적어 주세요':'캐릭터 이름 '+(n+1);name.setAttribute('aria-label',name.placeholder);name.value=f.name||'';name.oninput=()=>f.name=name.value;
     file.type='file';file.accept='image/*';file.setAttribute('aria-label','얼굴 '+(n+1)+' 이미지');
     zoom.type='range';zoom.min=1;zoom.max=3;zoom.step=.05;zoom.value=f.z;zoom.setAttribute('aria-label','확대');
     const updown=el('input'),zl=el('label','','확대'),ul=el('label','','위아래 이동');
