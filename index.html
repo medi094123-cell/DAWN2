@@ -3,432 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>페어 소개표</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<style>
-@font-face{font-family:Paperlogy;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Paperlogy;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:Paperlogy;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2) format('woff2');font-weight:700;font-display:swap}
-:root{--bg:#fff;--ink:#222228;--sub:#77777f;--box:#e9ecf0;--line:#e2e4e8;--head:Paperlogy,Montserrat,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#18181b;--ink:#f1f1f3;--sub:#a0a0a8;--box:#28292e;--line:#36373d;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--head)}
-main{max-width:1140px;margin:0 auto;padding:28px 20px 48px}
-header,.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-h1{font:700 21px var(--head);margin:0 auto 0 0}
-button{font:inherit;cursor:pointer;border:0;background:none;color:var(--sub);padding:5px 8px;border-radius:8px}
-button.main{background:var(--ink);color:var(--bg);padding:6px 14px}
-button[aria-pressed=true]{background:var(--box);color:var(--ink)}
-.bar{margin:14px 0 22px}
-#msg{color:var(--sub)}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 20px}
-.top{position:relative}
-.faces{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;background:#fff;color:#222228;border-radius:16px;padding:14px 12px;container-type:inline-size}
-.face{aspect-ratio:1;min-width:0;overflow:hidden;background:var(--box);border-radius:10px}
-.face img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
-.face:has(img){background:none}
-.row{display:flex;align-items:center;gap:8px;margin-top:12px}
-h2{font:700 17px var(--head);margin:0;overflow-wrap:anywhere}
-.dots{display:flex;flex:none}
-.dots i{width:12px;height:12px}
-p.intro{margin:2px 0 0;color:var(--sub);white-space:pre-wrap;overflow-wrap:anywhere}
-.acts{text-align:right;font-size:12px}
-.row,p.intro,.acts{padding-left:9px;padding-right:9px}
-dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(600px,94vw);padding:20px}
-dialog::backdrop{background:#0008}
-label{display:block;margin-top:10px;font-size:13px;color:var(--sub)}
-input:not([type=file]):not([type=range]):not([type=color]),textarea,select{display:block;width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-input[type=file],input[type=range]{width:100%;font-size:12px}
-.edit{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.edit .face{border-radius:8px;cursor:grab;touch-action:none}
-.trio{display:flex;gap:12px}
-input[type=color]{display:block;width:44px;height:36px;border:0;padding:0;background:none}
-.end{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-figure{margin:0;min-width:0;text-align:center}
-figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere;color:#222228}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--box);border-radius:999px;padding:3px}
-.seg[hidden],.seg button[hidden]{display:none}
-.seg button{display:flex;align-items:center;gap:6px;border-radius:999px;padding:4px 14px;white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:0 1px 4px #0002}
-#list.h{display:flex;align-items:flex-start;overflow-x:auto;padding:4px 8px 18px}
-#list.h>article{flex:0 0 min(340px,100%)}
-#list.v{grid-template-columns:minmax(0,480px);justify-content:center}
-@media(min-width:600px){#list.g{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}}
-@media(max-width:420px){.seg button{padding:4px 10px}}
-.pick{display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;white-space:nowrap}
-.pick[hidden]{display:none}
-.pick input[type=color]{width:34px;height:30px;cursor:pointer}
-#solo,#nodots{width:auto;margin:0}
-#nodotslabel{margin-top:12px}
-#sololabel{margin-bottom:10px}
-.faces.one{grid-template-columns:minmax(0,1fr)}
-.faces.one .face{aspect-ratio:auto;height:calc(50cqw - 4px)}
-.edit.one{grid-template-columns:minmax(0,1fr)}
-.edit.one>div+div{display:none}
-.edit.one .face{aspect-ratio:2/1}
-.genre{position:absolute;right:8px;top:8px;z-index:1;background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 12px;font-size:14px;font-weight:700}
-#list .genre{width:max-content;max-width:90%;text-align:center}
-#list.gc .genre{left:50%;right:auto;transform:translateX(-50%)}
-.fade{display:none}
-
-#list.f-soft .faces{gap:0;padding:0;background:#fff;border-radius:24px;overflow:hidden;box-shadow:3px 4px 10px color-mix(in srgb,var(--fc) 80%,transparent)}
-#list.f-soft .face{border-radius:0;background:#fff}
-#list.f-soft .faces .face{aspect-ratio:auto;height:100cqw}
-#list.f-soft figcaption{margin:0;padding:6px 4px;background:#fff}
-#list.f-soft .face img,#list.f-wide .face img{object-fit:cover}
-.edit[data-f=soft] img,.edit[data-f=wide] img{object-fit:cover}
-.edit[data-f=soft] .face{aspect-ratio:1/2;width:60%;margin:0 auto}
-.edit.one[data-f=soft] .face{aspect-ratio:1;width:100%}
-.edit[data-f=wide] .face{aspect-ratio:3/2}
-.edit.one[data-f=wide] .face{aspect-ratio:3}
-
-#list.f-hard .faces{border-radius:8px;margin:0 9px 9px 0;border:1px solid var(--fc);box-shadow:9px 9px 0 var(--fc)}
-#list.f-hard .row,#list.f-hard p.intro,#list.f-hard .acts{padding-right:18px}
-
-#list.f-dash .faces{background:transparent;color:var(--ink);gap:24px;padding:10px}
-#list.f-dash figcaption{color:var(--ink);margin-top:12px}
-#list.f-dash .face{background:#fff;border:0;border-radius:50%;padding:6%;outline:3px dashed var(--fc);outline-offset:4px}
-#list.f-dash .faces.one .face{border-radius:12px;padding:8px;height:calc(50cqw - 12px)}
-
-#list.f-wide{gap:12px}
-#list.f-wide article{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:minmax(22px,1fr) auto auto minmax(22px,1fr);position:relative}
-#list.f-wide .top{grid-area:1/1/5/3;display:flex;justify-content:flex-end;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-#list.f-wide .faces{width:66%;gap:0;padding:0;background:transparent;border-radius:0}
-#list.f-wide .face{aspect-ratio:auto;border-radius:0}
-#list.f-wide figcaption{display:none}
-#list.f-wide .fade{display:block;position:absolute;top:0;bottom:0;left:34%;width:36%;background:linear-gradient(90deg,#fff,#fff0)}
-#list.f-wide .row,#list.f-wide p.intro{position:relative;z-index:2;margin:0;padding:0 4px 0 18px}
-#list.f-wide .row{grid-area:2/1;color:#222228}
-#list.f-wide p.intro{grid-area:3/1;color:#77777f}
-#list.f-wide .side .names{margin:0;width:100%;text-align:left}
-#list.f-wide .acts{position:absolute;left:12px;bottom:2px;z-index:3;padding:0;font-size:11px}
-#list.f-wide .acts button{padding:0 6px}
-.row.side{flex-wrap:wrap;column-gap:8px;row-gap:2px;align-items:baseline}
-.side .dots{align-self:center}
-.side h2{font-size:21px}
-.side .names{margin-left:auto;font:700 15px var(--head);color:#999;text-align:right;overflow-wrap:anywhere;min-width:0}
-.shade,.cap{display:none}
-#list.f-tall{column-gap:8px;row-gap:36px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:600px){#list.f-tall.g{grid-template-columns:repeat(var(--units),minmax(0,1fr))}#list.f-tall.g>article{grid-column:var(--start,auto)/span 2}}
-#list.f-tall.v{grid-template-columns:minmax(0,280px)}
-#list.f-tall.h>article{flex-basis:200px}
-#list.f-tall .top{aspect-ratio:3/4.9;border-radius:14px;overflow:hidden;background:#7d7d7d}
-#list.f-tall .faces{position:absolute;inset:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;padding:0;background:transparent;border-radius:0}
-#list.f-tall figure{height:100%}
-#list.f-tall figure+figure{display:none}
-#list.f-tall .faces .face{aspect-ratio:auto;height:100%;border-radius:0;background:transparent}
-#list.f-tall .face img,.edit[data-f=tall] img{object-fit:cover}
-.edit[data-f=tall] .face,.edit.one[data-f=tall] .face{aspect-ratio:3/4.9}
-#list.f-tall .shade{display:block;position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(#0000,#0008)}
-#list.f-tall .cap{display:block;position:absolute;right:12px;bottom:10px;left:12px;text-align:right;color:#fff;overflow-wrap:anywhere;line-height:1.3}
-#list.f-tall .cap small{display:block;font-size:11px}
-#list.f-tall .cap b{display:block;font-size:22px}
-#list.f-tall .row{margin-top:8px;column-gap:6px}
-#list.f-tall .side h2{font-size:17px}
-#list.f-tall .side .names{margin:0;text-align:left}
-button,input,textarea,select,dialog,small,b,::file-selector-button{font-family:var(--head)}
-figcaption{font:700 15px var(--head)}
-.gbar{display:none}
-#list:not(.f-tall):not(.f-wide):has(.genre) .top{padding-top:28px}
-#list:not(.f-tall) .genre{display:flex;gap:7px;left:14px;right:auto;top:0;background:none;color:#999;font-weight:400;padding:0;border-radius:0;font-size:14px;line-height:20px;text-align:left}
-#list.gbar-on .gbar{display:block;flex:none;width:5px;background:currentColor}
-#list.gright .genre{left:auto;right:14px}
-#list.f-hard.gright .genre{right:23px}
-#list.f-wide:has(.genre) article{padding-top:24px}
-/* 카드 너비에 맞춰 글씨도 커지고 작아진다. 기준 크기는 3열일 때 */
-#list article{container-type:inline-size}
-#list[class] article h2{font-size:max(13px,calc(21cqw*var(--k,.3)));line-height:1.4}
-#list[class] article .names{font-size:max(11px,calc(15cqw*var(--k,.3)))}
-#list[class] article p.intro{font-size:max(11px,calc(14cqw*var(--k,.3)))}
-#list[class] article figcaption{font-size:max(11px,calc(15cqw*var(--k,.3)))}
-#list[class] article .genre{font-size:max(11px,calc(14cqw*var(--k,.3)));line-height:1.45}
-#list:not(.f-tall):not(.f-wide):has(.genre) .top{padding-top:max(22px,calc(28cqw*var(--k,.3)))}
-#list.f-tall[class] article h2{font-size:max(12px,calc(17cqw*var(--k,.3)))}
-#list.f-tall[class] article .names{font-size:max(11px,calc(15cqw*var(--k,.3)))}
-#list.f-tall[class] .cap small{font-size:max(10px,calc(11cqw*var(--k,.3)))}
-#list.f-tall[class] .cap b{font-size:max(14px,calc(22cqw*var(--k,.3)))}
-#list.f-wide[class] .top{min-height:calc(112cqw*var(--k,.21))}
-#list.f-wide[class] .faces{position:absolute;top:0;bottom:0;right:0;width:66%;grid-template-rows:minmax(0,1fr);align-items:stretch}
-#list.f-wide[class] figure{height:100%}
-#list.f-wide[class] .faces .face{height:100%}
-#list.f-soft.round .faces{border-radius:50%}
-.edit.one[data-round="1"] .face{border-radius:50%}
-.edit[data-round="1"]:not(.one)>div:first-child .face{border-radius:100% 0 0 100%/50% 0 0 50%}
-.edit[data-round="1"]:not(.one)>div+div .face{border-radius:0 100% 100% 0/0 50% 50% 0}
-#list.f-tall[class] .row{flex-wrap:nowrap}
-#list.f-tall .row h2{min-width:0}
-#list.f-tall .ico{flex:none;align-self:center;color:var(--ink);font-size:max(12px,calc(17cqw*var(--k,.3)));line-height:1}
-/* 탭 자리는 고정, 고를 게 없으면 ‘없음’ */
-.slot{display:grid}
-.slot>*{grid-area:1/1}
-.slot>[hidden]{display:flex!important;visibility:hidden}
-.slot>.na{display:none;justify-content:center;align-items:center;padding:7px 14px;color:var(--sub)}
-.slot:not(:has(>:not(.na):not([hidden])))>.na{display:flex}
-.slot:has(>#seg){min-width:220px}
-#seg button{flex:1;justify-content:center}
-.seg button[aria-pressed=true]{font-weight:500;text-shadow:.4px 0 0 currentColor}
-/* 그림자: 페어명과 캐릭터 이름을 한 줄에, 밑선 맞춤 */
-#list.f-soft .row.side{flex-wrap:nowrap;align-items:baseline;column-gap:6px}
-#list.f-soft .side h2{min-width:0}
-#list.f-soft .side .names{margin:0 0 0 auto;text-align:right;word-break:keep-all}
-#list.f-soft[class] article h2{font-size:max(15px,calc(7cqw*var(--k,.3) + 6cqw))}
-#list.f-soft[class] article .names{font-size:max(10.7px,calc(4.17cqw*var(--k,.3) + 3.47cqw))}
-#list.f-soft[class] article figcaption{font-size:max(11px,calc(5cqw*var(--k,.3) + 3.47cqw))}
-#list.f-soft .faces{background:transparent;box-shadow:none;filter:drop-shadow(3px 4px 5px color-mix(in srgb,var(--fc) 80%,transparent))}
-#list.f-soft .face:has(img){background:transparent}
-#list.f-soft .face img{background:#fff}
-</style>
+<title>페어 소개표 수정 적용</title>
+<style>:root{color-scheme:light dark}body{font:15px/1.7 system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 20px}</style>
 </head>
 <body>
-<main>
-<header><h1>페어 소개표</h1><button id="png">PNG로 저장</button><button id="gif">GIF로 저장</button><button class="main" id="add">페어 추가</button></header>
-<div class="ctrl"><div class="slot"><div class="seg" id="seg" role="group" aria-label="정렬"><button type="button" data-l="h">좌우 (가로)</button><button type="button" data-l="v">상하 (세로)</button></div><span class="seg na">없음</span></div>
-<div class="slot"><div class="seg" id="cols" role="group" aria-label="열 수"><button type="button" data-c="2">2열</button><button type="button" data-c="3">3열</button><button type="button" data-c="4">4열</button><button type="button" data-c="5">5열</button></div><span class="seg na">없음</span></div>
-<div class="slot"><div class="seg" id="frame" role="group" aria-label="테두리"><button type="button" data-f="soft">그림자</button><button type="button" data-f="wide">가로 배너</button><button type="button" data-f="tall">세로 배너</button><button type="button" data-f="hard">대각선</button><button type="button" data-f="dash">점선</button><button type="button" data-f="none">없음</button></div><span class="seg na">없음</span></div>
-<div class="slot"><div class="seg" id="names" role="group" aria-label="캐릭터 이름 위치"><button type="button" data-n="below">이름: 이미지 아래</button><button type="button" data-n="side">이름: 페어명 옆</button></div><span class="seg na">없음</span></div>
-<div class="slot"><div class="seg" id="spos" role="group" aria-label="장르명 위치"><button type="button" data-p="left">장르명: 왼쪽 위</button><button type="button" data-p="right">장르명: 오른쪽 위</button></div><span class="seg na">없음</span></div>
-<div class="slot"><div class="seg" id="shape" role="group" aria-label="그림자 모양"><button type="button" data-h="square">사각</button><button type="button" data-h="round">원형</button></div><span class="seg na">없음</span></div>
-<div class="slot"><div class="seg" id="gstyle" role="group" aria-label="장르명 모양"><button type="button" data-s="text">장르명: 글자만</button><button type="button" data-s="bar">장르명: 색 막대</button></div><span class="seg na">없음</span></div>
-<div class="slot"><label class="pick" id="sclabel">테두리 색<input type="color" id="sc"></label><span class="seg na">없음</span></div>
-</div>
-<nav class="bar" id="filters" aria-label="장르"></nav>
-<p id="msg" role="status"></p>
-<div id="list"></div>
-</main>
-<dialog id="dlg">
-<label class="pick" id="sololabel"><input type="checkbox" id="solo">이미지 1개만 넣기</label>
-<div class="edit" id="edit"></div>
-<label>장르명<input id="genre" list="genres"></label><datalist id="genres"></datalist>
-<label>페어명<input id="title"></label>
-<label>간단 소개<textarea id="intro" rows="2"></textarea></label>
-<label>아이콘 (세로 배너 페어명 옆)<select id="icon"><option value="★&#xFE0E;">★&#xFE0E; 별</option><option value="♥&#xFE0E;">♥&#xFE0E; 하트</option><option value="♡&#xFE0E;">♡&#xFE0E; 빈 하트</option><option value="☆&#xFE0E;">☆&#xFE0E; 빈 별</option><option value="✦&#xFE0E;">✦&#xFE0E; 반짝</option><option value="✿&#xFE0E;">✿&#xFE0E; 꽃</option><option value="☾&#xFE0E;">☾&#xFE0E; 달</option><option value="☀&#xFE0E;">☀&#xFE0E; 해</option><option value="♣&#xFE0E;">♣&#xFE0E; 클로버</option><option value="♠&#xFE0E;">♠&#xFE0E; 스페이드</option><option value="♦&#xFE0E;">♦&#xFE0E; 다이아</option><option value="♛&#xFE0E;">♛&#xFE0E; 왕관</option><option value="♪&#xFE0E;">♪&#xFE0E; 음표</option><option value="☁&#xFE0E;">☁&#xFE0E; 구름</option><option value="❄&#xFE0E;">❄&#xFE0E; 눈꽃</option><option value="[]">[ ] 괄호</option><option value="">없음</option></select></label>
-<label class="pick" id="nodotslabel"><input type="checkbox" id="nodots">상징색 없음</label>
-<div class="trio" id="trio"><label>상징색 1<input type="color" id="c1"></label><label>상징색 2<input type="color" id="c2"></label></div>
-<div class="end"><button id="cancel">취소</button><button class="main" id="save">저장</button></div>
-</dialog>
+<h1>페어 소개표 수정 적용</h1>
+<p>원본 페어 소개표 HTML 파일을 고르면 수정된 파일이 같은 이름으로 내려받아져요.</p>
+<input type="file" id="f" accept=".html,.htm">
+<p id="m" role="status"></p>
 <script>
-const $=id=>document.getElementById(id),KEY='pairs-v1',FIELDS=['genre','title','intro','icon','c1','c2'];
-const BASE={genre:'',title:'',intro:'',icon:'★\uFE0E',solo:false,nodots:false,c1:'#f7cac9',c2:'#d9d2e9'};
-let pairs=[],layout='g',cols=3,frame='soft',colors={soft:'#333333',hard:'#827a75',dash:'#ffb3c1',wide:'#a9c4f0'},filter='',draft,delId,namePos='below',softName='side',genreStyle='text',softPos='left',softShape='square',genrePos={soft:'right',hard:'center',dash:'right',wide:'right',none:'right'};
-function apply(d){pairs=d?.pairs||[];layout=d?.layout||'g';cols=d?.cols||3;namePos=d?.namePos||'below';softName=d?.softName||'side';genreStyle=d?.genreStyle||'text';softPos=d?.softPos||'left';softShape=d?.softShape||'square';genrePos={...genrePos,...d?.genrePos};frame=d?.frame||(d?.son===false?'none':'soft');colors={...colors,...(d?.sc?{soft:d.sc}:{}),...d?.colors};if(colors.soft==='#a0a0a0')colors.soft='#333333'}
-let db=null,canSave=true;
-const openDb=()=>new Promise((ok,no)=>{const r=indexedDB.open('pairs-db',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-const FAIL='저장하지 못했어요. 저장 공간이 찼거나 막혀 있어서, 창을 닫으면 방금 바꾼 내용이 사라져요.';
-function store(){
-  if(!canSave){$('msg').textContent=FAIL;return}
-  const data={pairs,layout,cols,frame,colors,namePos,softName,genrePos,genreStyle,softPos,softShape};
-  try{
-    if(db){const t=db.transaction('kv','readwrite');t.objectStore('kv').put(data,KEY);t.oncomplete=()=>$('msg').textContent='';t.onabort=()=>$('msg').textContent=FAIL}
-    else{localStorage.setItem(KEY,JSON.stringify(data));$('msg').textContent=''}
-  }catch(e){$('msg').textContent=FAIL}
-}
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-function btn(text,fn){const b=el('button','',text);b.type='button';b.onclick=fn;return b}
-const fills=()=>['soft','wide','tall'].includes(frame),limit=(v,a,b)=>Math.min(b,Math.max(a,v));
-function place(i,f){i.style.objectPosition=i.style.transformOrigin=f.x+'% '+f.y+'%';i.style.transform='translate('+(fills()?0:f.dx||0)+'%,'+(fills()?0:f.dy||0)+'%) scale('+(fills()?f.z*1.06:f.z)+')'}
-function face(f){const d=el('div','face');if(f.src){const i=el('img');i.src=f.src;i.alt=f.name||'얼굴';place(i,f);d.append(i)}return d}
-const nameAt=()=>frame==='soft'?softName:namePos;
-const isRound=()=>frame==='soft'&&softShape==='round';
-// 그림자에서는 상하(세로)를 쓰지 않는다
-const shown=()=>frame==='soft'&&layout==='v'?'g':layout;
-function paint(){
-  $('seg').querySelector('[data-l=v]').hidden=frame==='soft';
-  $('seg').hidden=$('cols').hidden=frame==='wide'||frame==='tall';
-  const list=$('list');list.className=(frame==='wide'?'v':frame==='tall'?'h':shown())+' f-'+frame+(genreStyle==='bar'?' gbar-on':'')+(softPos==='right'?' gright':'')+(isRound()?' round':'');
-  $('shape').hidden=frame!=='soft';for(const b of $('shape').children)b.setAttribute('aria-pressed',b.dataset.h===softShape);
-  $('spos').hidden=frame==='tall';for(const b of $('spos').children)b.setAttribute('aria-pressed',b.dataset.p===softPos);
-  $('gstyle').hidden=frame==='tall';for(const b of $('gstyle').children)b.setAttribute('aria-pressed',b.dataset.s===genreStyle);
-  const W=list.clientWidth,ref=frame==='wide'?Math.min(480,W):frame==='tall'?200:innerWidth<600?W:(W-40)/3;
-  list.style.setProperty('--k',(100/Math.max(ref,100)).toFixed(4));
-  list.style.setProperty('--fc',colors[frame]||'transparent');
-  $('sclabel').hidden=['none','tall','wide'].includes(frame);if(colors[frame])$('sc').value=colors[frame];
-  $('names').hidden=frame==='wide'||frame==='tall'||isRound();
-  for(const b of $('frame').children)b.setAttribute('aria-pressed',b.dataset.f===frame);
-}
-function render(){
-  paint();
-  $('list').style.setProperty('--cols',cols);$('list').style.setProperty('--units',cols*2+1);
-  for(const b of $('cols').children)b.setAttribute('aria-pressed',shown()==='g'&&+b.dataset.c===cols);
-  for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.l===shown());
-  for(const b of $('names').children)b.setAttribute('aria-pressed',b.dataset.n===nameAt());
-  const genres=[...new Set(pairs.map(p=>p.genre).filter(Boolean))];
-  if(!genres.includes(filter))filter='';
-  $('filters').replaceChildren(...(genres.length?['',...genres]:[]).map(g=>{const b=btn(g||'전체',()=>{filter=g;render()});b.setAttribute('aria-pressed',filter===g);return b}));
-  $('genres').replaceChildren(...genres.map(g=>new Option(g)));
-  $('list').replaceChildren(...pairs.filter(p=>!filter||p.genre===filter).map((raw,n)=>{
-    const p={...BASE,...raw},card=el('article'),top=el('div','top'),faces=el('div','faces'),row=el('div','row'),dots=el('span','dots'),acts=el('div','acts');
-    const side=nameAt()==='side'||frame==='wide'||isRound(),banner=frame==='wide'||frame==='tall',one=banner||p.solo,shown=p.faces.slice(0,one?1:2);
-    faces.classList.toggle('one',one);
-    p.faces.slice(0,one?1:2).forEach(f=>{const g=el('figure');g.append(face(f));if(frame!=='tall'&&!isRound()&&nameAt()==='below'&&(frame==='soft'?shown:pairs.flatMap(q=>q.faces.slice(0,q.solo?1:2))).some(x=>x.name))g.append(el('figcaption','',f.name||'\u00a0'));faces.append(g)});
-    top.append(faces,el('i','fade'));
-    if(!p.nodots)[p.c1,p.c2].forEach(c=>{const i=el('i');i.style.background=c;if(/^#(f[0-9a-f]){3}$/i.test(c))i.style.border='1px solid #bbb';dots.append(i)});
-    if(frame!=='tall')row.append(el('h2','',p.title||'페어 이름'),dots);
-    if(side){row.classList.add('side');const names=shown.map(f=>(f.name||'').trim()).filter(Boolean).join(' X ');if(names)row.append(el('span','names',names))}
-    acts.append(btn('수정',()=>open(raw)),btn(delId===p.id?'한 번 더 누르면 삭제':'삭제',()=>{if(delId===p.id){pairs=pairs.filter(x=>x!==raw);delId=null;store()}else delId=p.id;render()}));
-    if(frame==='tall'){
-      const cap=el('div','cap');cap.append(el('small','',p.genre),el('b','',p.faces[0].name||'캐릭터 이름'));
-      top.append(el('i','shade'),cap);
-      row.className='row side';row.replaceChildren(...(p.icon&&p.icon!=='[]'?[el('span','ico',p.icon)]:[]),el('h2','',p.icon==='[]'?'['+(p.title||'페어명')+']':p.title||'페어명'),dots);
-      if(n%cols===0)card.style.setProperty('--start',Math.floor(n/cols)%2?2:1);
-    }else if(p.genre){const tag=el('span','genre'),bar=el('i','gbar');tag.append(bar,p.genre);(frame==='wide'?card:top).append(tag)}
-    card.append(top,row,el('p','intro',p.intro),acts);return card}));
-  if(!pairs.length)$('list').append(el('p','','아직 페어가 없어요. ‘페어 추가’를 눌러 첫 페어를 넣어 보세요.'));
-}
-function open(p){
-  draft={...BASE,...(p?structuredClone(p):{id:Date.now(),genre:filter,faces:[0,1].map(()=>({src:'',x:50,y:50,z:1}))})};
-  FIELDS.forEach(k=>$(k).value=draft[k]);$('solo').checked=draft.solo;$('nodots').checked=draft.nodots;$('trio').style.display=draft.nodots?'none':'';const banner=frame==='wide'||frame==='tall';$('sololabel').hidden=banner;$('edit').classList.toggle('one',banner||draft.solo);$('edit').dataset.f=frame;$('edit').dataset.round=isRound()?1:0;
-  $('edit').replaceChildren(...draft.faces.map((f,n)=>{
-    const box=el('div'),view=face(f),file=el('input'),zoom=el('input'),name=el('input');
-    name.className='cname';name.value=f.name||'';name.oninput=()=>f.name=name.value;
-    file.type='file';file.accept='image/*';file.setAttribute('aria-label','얼굴 '+(n+1)+' 이미지');
-    zoom.type='range';zoom.min=1;zoom.max=3;zoom.step=.05;zoom.value=f.z;zoom.setAttribute('aria-label','확대');
-    const updown=el('input'),zl=el('label','','확대'),ul=el('label','','위아래 이동');
-    updown.type='range';updown.min=fills()?0:-100;updown.max=100;updown.step=1;updown.value=fills()?100-f.y:f.dy||0;
-    updown.oninput=()=>{if(fills())f.y=100-updown.value;else f.dy=+updown.value;redraw()};
-    zl.append(zoom);ul.append(updown);
-    const redraw=()=>{const i=view.querySelector('img');if(i)place(i,f)};
-    zoom.oninput=()=>{f.z=+zoom.value;redraw()};
-    let last;
-    view.onpointerdown=e=>{last=e;view.setPointerCapture(e.pointerId)};
-    view.onpointerup=view.onpointercancel=()=>last=null;
-    view.onpointermove=e=>{const i=view.querySelector('img');if(!last||!i)return;const mx=e.clientX-last.clientX,my=e.clientY-last.clientY,W=view.offsetWidth,H=view.offsetHeight;last=e;
-      if(fills()){const k=Math.max(W/i.naturalWidth,H/i.naturalHeight)*f.z,ox=i.naturalWidth*k-W,oy=i.naturalHeight*k-H;
-        if(ox>1)f.x=limit(f.x-mx/ox*100,0,100);if(oy>1)f.y=limit(f.y-my/oy*100,0,100);updown.value=100-f.y}
-      else{f.dx=limit((f.dx||0)+mx/W*100,-100,100);f.dy=limit((f.dy||0)+my/H*100,-100,100);updown.value=f.dy}
-      redraw()};
-    file.onchange=()=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const gif=file.files[0].type==='image/gif';
-      const s=Math.min(1,($('edit').classList.contains('one')?1200:800)/Math.max(img.width,img.height)),c=el('canvas');c.width=img.width*s;c.height=img.height*s;
-      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      f.src=gif?r.result:c.toDataURL('image/webp',.9);f.x=f.y=50;f.z=zoom.value=1;f.dx=f.dy=0;updown.value=fills()?50:0;view.replaceChildren(...face(f).childNodes)};
-      img.src=r.result};if(file.files[0])r.readAsDataURL(file.files[0])};
-    box.append(view,file,zl,ul,name);return box}));
-  hint();
-  $('dlg').showModal();
-}
-// 이미지가 1개면 이름 칸 하나에 두 명을 적도록 안내한다
-function hint(){const one=$('edit').classList.contains('one');$('edit').querySelectorAll('.cname').forEach((i,n)=>{i.placeholder=one?'두 명을 쓰려면 ‘A x B’처럼 한 번에 적어 주세요':'캐릭터 이름 '+(n+1);i.setAttribute('aria-label',i.placeholder)})}
-$('solo').onchange=e=>{$('edit').classList.toggle('one',e.target.checked);hint()};
-$('nodots').onchange=e=>$('trio').style.display=e.target.checked?'none':'';
-$('add').onclick=()=>open();
-$('cancel').onclick=()=>$('dlg').close();
-$('save').onclick=()=>{FIELDS.forEach(k=>draft[k]=$(k).value.trim());draft.solo=$('solo').checked;draft.nodots=$('nodots').checked;const i=pairs.findIndex(p=>p.id===draft.id);if(i<0){pairs.push(draft);filter=''}else pairs[i]=draft;$('dlg').close();store();render()};
-for(const b of $('seg').children)b.onclick=()=>{layout=b.dataset.l;store();render()};
-for(const b of $('names').children)b.onclick=()=>{if(frame==='soft')softName=b.dataset.n;else namePos=b.dataset.n;store();render()};
-for(const b of $('shape').children)b.onclick=()=>{softShape=b.dataset.h;store();render()};
-for(const b of $('spos').children)b.onclick=()=>{softPos=b.dataset.p;paint();store()};
-for(const b of $('gstyle').children)b.onclick=()=>{genreStyle=b.dataset.s;paint();store()};
-for(const b of $('cols').children)b.onclick=()=>{cols=+b.dataset.c;layout='g';store();render()};
-for(const b of $('frame').children)b.onclick=()=>{frame=b.dataset.f;store();render()};
-$('sc').oninput=e=>{colors[frame]=e.target.value;paint()};
-$('sc').onchange=store;
-// 화면에 보이는 배치를 그대로 캔버스에 옮겨 그린다
-const BAYER=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
-function dither(d,W){for(let i=0,p=0;i<d.length;i+=4,p++){if((d[i]&d[i+1]&d[i+2])===255)continue;const n=(BAYER[((p/W|0)&7)*8+(p%W&7)]/64-.5)*20;d[i]+=n;d[i+1]+=n;d[i+2]+=n}}
-let busy=false;
-async function capture(asGif){
-  const cards=[...$('list').querySelectorAll('article')];
-  if(!cards.length){$('msg').textContent='저장할 페어가 없어요. 먼저 페어를 추가해 주세요.';return}
-  await document.fonts.ready;
-  const moving=asGif?[...$('list').querySelectorAll('article img')].filter(i=>i.src.startsWith('data:image/gif')&&i.offsetWidth):[];
-  let lib,clips;
-  if(asGif){
-    if(!moving.length){$('msg').textContent='움짤(GIF)이 들어간 페어가 없어요. 사진만 있으면 ‘PNG로 저장’을 눌러 주세요.';return}
-    if(!window.ImageDecoder){$('msg').textContent='이 브라우저에서는 GIF 저장이 안 돼요. 크롬이나 엣지에서 열어 주세요.';return}
-    $('msg').textContent='GIF를 만드는 중이에요. 잠시만 기다려 주세요…';
-    try{
-      lib=await import('https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js');
-      clips=await Promise.all(moving.map(async img=>{
-        const dec=new ImageDecoder({data:await(await fetch(img.src)).arrayBuffer(),type:'image/gif'});
-        await dec.tracks.ready;await dec.completed;
-        const frames=[];let total=0;
-        for(let i=0;i<dec.tracks.selectedTrack.frameCount;i++){const {image}=await dec.decode({frameIndex:i});total+=image.duration/1000||100;frames.push({bmp:await createImageBitmap(image),end:total});image.close()}
-        dec.close();return {img,frames,total}}));
-    }catch(e){$('msg').textContent='GIF를 만들지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';return}
-    await new Promise(r=>setTimeout(r,50));
+const R=String.raw;
+const CSS=R`#list.f-hard .faces{gap:0;padding:0;overflow:hidden}
+#list.f-hard .face{border-radius:0}
+#list.f-hard .faces .face{aspect-ratio:auto;height:100cqw}
+#list.f-hard .face img,.edit[data-f=hard] img{object-fit:cover}
+#list.f-hard figcaption{margin:0;padding:6px 4px}
+.edit[data-f=hard] .face{aspect-ratio:1/2;width:60%;margin:0 auto}
+.edit.one[data-f=hard] .face{aspect-ratio:1;width:100%}
+</style>`;
+const SEG=R`$('seg').querySelector('[data-l=v]').hidden=frame==='soft';`;
+const EDITS=[
+  ['</style>',CSS],
+  // 그림자: '이름: 이미지 아래' 없애기
+  [R`const nameAt=()=>frame==='soft'?softName:namePos;`,R`const nameAt=()=>frame==='soft'?'side':namePos;`],
+  [SEG,SEG+R`$('names').querySelector('[data-n=below]').hidden=frame==='soft';`],
+  [R`if(frame==='soft')softName=b.dataset.n;else namePos=b.dataset.n;`,R`if(frame!=='soft')namePos=b.dataset.n;`],
+  // 대각선: 이미지 꽉 채우기
+  [R`const fills=()=>['soft','wide','tall'].includes(frame)`,R`const fills=()=>['soft','wide','tall','hard'].includes(frame)`],
+  // 저장한 이미지에서 모서리 테두리선이 가려지지 않게
+  [R`const ar=a.getBoundingClientRect();box(ar,rad(ac,ar));g.clip()`,R`const ar=a.getBoundingClientRect(),ab=parseFloat(ac.borderLeftWidth)||0;box(new DOMRect(ar.left+ab,ar.top+ab,ar.width-2*ab,ar.height-2*ab),Math.max(0,rad(ac,ar)-ab));g.clip()`]
+];
+const $=id=>document.getElementById(id);
+$('f').onchange=async()=>{
+  const file=$('f').files[0];if(!file)return;
+  let s=await file.text();
+  for(const [a,b] of EDITS){
+    const parts=s.split(a);
+    if(parts.length!==2){$('m').textContent='이 파일에는 적용할 수 없어요. 이미 수정했거나 다른 버전이에요. 수정 전 원본을 골라 주세요.';$('f').value='';return}
+    s=parts.join(b);
   }
-  const nodes=cards.flatMap(c=>[...c.querySelectorAll('*')].filter(e=>!e.closest('.acts')));
-  // 확대한 이미지는 잘려서 안 보이는 부분이 있으니 범위 계산에서 빼고, 점선·그림자가 튀어나온 만큼은 더한다
-  const P=32,rs=nodes.filter(e=>e.tagName!=='IMG').flatMap(e=>{
-    const r=e.getBoundingClientRect();if(!r.width||!r.height)return [];
-    const cs=getComputedStyle(e),o=cs.outlineStyle==='dashed'?parseFloat(cs.outlineWidth)+parseFloat(cs.outlineOffset):0;
-    const d=frame!=='hard'?0:e.classList.contains('faces')?9:0;
-    return [{left:r.left-o,top:r.top-o,right:r.right+Math.max(o,d),bottom:r.bottom+Math.max(o,d)}]});
-  const x0=Math.min(...rs.map(r=>r.left))-P,y0=Math.min(...rs.map(r=>r.top))-P;
-  const w=Math.max(...rs.map(r=>r.right))+P-x0,h=Math.max(...rs.map(r=>r.bottom))+P-y0;
-  const k=asGif?Math.min(2,3200/Math.max(w,h),Math.sqrt(4e6/(w*h))):Math.min(2,16000/Math.max(w,h),Math.sqrt(16e6/(w*h)));
-  const cv=el('canvas');cv.width=w*k;cv.height=h*k;
-  const g=cv.getContext('2d');g.scale(k,k);g.translate(-x0,-y0);
-  
-  const box=(r,rad)=>{g.beginPath();g.roundRect?g.roundRect(r.left,r.top,r.width,r.height,rad):g.rect(r.left,r.top,r.width,r.height)};
-  const rad=(c,r)=>c.borderRadius.includes('%')?r.width*parseFloat(c.borderRadius)/100:parseFloat(c.borderRadius)||0;
-  const seg=new Intl.Segmenter(),range=document.createRange();
-  const base=cards[0].getBoundingClientRect();
-  const draw=pick=>{
-  const at=cards[0].getBoundingClientRect(),dx=at.left-base.left,dy=at.top-base.top;g.setTransform(k,0,0,k,-(x0+dx)*k,-(y0+dy)*k);g.imageSmoothingQuality='high';
-  g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(x0+dx,y0+dy,w,h);
-  for(const e of nodes){
-    const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
-    g.save();
-    // 둥근 카드 밖으로 나가는 부분은 잘라낸다
-    for(let a=e.parentElement;a.tagName!=='ARTICLE';a=a.parentElement){const ac=getComputedStyle(a);if(ac.overflowX==='hidden'){const ar=a.getBoundingClientRect();box(ar,rad(ac,ar));g.clip()}}
-    if(e.tagName==='IMG'){
-      const p=e.parentElement,b=p.getBoundingClientRect(),m=new DOMMatrix(cs.transform==='none'?undefined:cs.transform),o=cs.transformOrigin.split(' ').map(parseFloat),z=m.a;
-      const pc=getComputedStyle(p),bl=parseFloat(pc.borderLeftWidth)||0,il=bl+(parseFloat(pc.paddingLeft)||0),it=bl+(parseFloat(pc.paddingTop)||0),inner=new DOMRect(b.left+bl,b.top+bl,b.width-2*bl,b.height-2*bl);box(inner,Math.max(0,rad(pc,b)-bl));g.clip();
-      const W=e.offsetWidth,H=e.offsetHeight,f=(cs.objectFit==='cover'?Math.max:Math.min)(W/e.naturalWidth,H/e.naturalHeight),dw=e.naturalWidth*f,dh=e.naturalHeight*f,[px,py]=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100);
-      g.drawImage(pick.get(e)||e,b.left+il+(W-dw)*px*z+o[0]*(1-z)+m.e,b.top+it+(H-dh)*py*z+o[1]*(1-z)+m.f,dw*z,dh*z);g.restore();continue;
-    }
-    if(e.classList.contains('fade')&&r.width){const gr=g.createLinearGradient(r.left,0,r.right,0);gr.addColorStop(0,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(r.left,r.top,r.width,r.height)}
-    if(e.classList.contains('shade')&&r.width){const gr=g.createLinearGradient(0,r.top,0,r.bottom);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.53)');g.fillStyle=gr;g.fillRect(r.left,r.top,r.width,r.height)}
-    const off=frame!=='hard'?0:e.classList.contains('faces')?9:0;
-    if(off){g.save();g.fillStyle=colors.hard;box(new DOMRect(r.left+off,r.top+off,r.width,r.height),rad(cs,r));g.fill();g.restore()}
-    const ring=frame==='soft'&&e.classList.contains('faces');
-    if(ring||cs.backgroundColor!=='rgba(0, 0, 0, 0)'){g.save();if(e.classList.contains('faces')&&frame==='soft'){g.shadowColor=colors.soft+'cc';g.shadowBlur=10*k;g.shadowOffsetX=3*k;g.shadowOffsetY=4*k}g.fillStyle=ring?'#fff':cs.backgroundColor;if(ring)box(new DOMRect(r.left+1,r.top+1,r.width-2,r.height-2),Math.max(0,rad(cs,r)-1));else box(r,rad(cs,r));g.fill();g.restore()}
-    if(cs.outlineStyle==='dashed'){const ow=parseFloat(cs.outlineWidth),d=parseFloat(cs.outlineOffset)+ow/2;g.save();g.setLineDash([ow*2.6,ow*2]);g.lineWidth=ow;g.strokeStyle=cs.outlineColor;box(new DOMRect(r.left-d,r.top-d,r.width+2*d,r.height+2*d),rad(cs,r)+d);g.stroke();g.restore()}
-    const bw=parseFloat(cs.borderTopWidth);
-    if(bw&&cs.borderTopStyle==='solid'){g.lineWidth=bw;g.strokeStyle=cs.borderTopColor;box(new DOMRect(r.left+bw/2,r.top+bw/2,r.width-bw,r.height-bw),Math.max(0,rad(cs,r)-bw/2));g.stroke()}
-    g.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;g.fillStyle=cs.color;g.textBaseline='alphabetic';const tm=g.measureText('Hg가'),up=tm.fontBoundingBoxAscent,down=tm.fontBoundingBoxDescent;
-    for(const t of e.childNodes){
-      if(t.nodeType!==3)continue;
-      for(const {segment,index} of seg.segment(t.data)){
-        if(!segment.trim())continue;
-        range.setStart(t,index);range.setEnd(t,index+segment.length);
-        const c=range.getClientRects()[0];if(c)g.fillText(segment,c.left,c.top+(c.height-up-down)/2+up);
-      }
-    }
-    g.restore();
-  }
-  };
-  const save=(blob,name)=>{const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
-  if(!asGif){draw(new Map());cv.toBlob(blob=>{if(!blob){$('msg').textContent='PNG를 만들지 못했어요. 장르를 골라 페어 수를 줄여서 다시 시도해 주세요.';return}save(blob,'pairs.png')},'image/png');return}
-  // 0.08초 간격으로 장면을 만들고, 바뀌지 않는 장면은 시간만 늘린다 (최대 10초)
-  const {GIFEncoder,quantize,applyPalette}=lib,gif=GIFEncoder(),W=cv.width,H=cv.height,STEP=80;
-  const total=Math.min(10000,Math.max(...clips.map(c=>c.total)));
-  let key,held;
-  const flush=()=>{if(held)gif.writeFrame(held.index,W,H,{palette:held.palette,delay:held.delay})};
-  for(let t=0;t<total;t+=STEP){
-    const now=clips.map(c=>c.frames.findIndex(f=>t%c.total<f.end));
-    if(String(now)===key){held.delay+=STEP;continue}
-    flush();key=String(now);
-    draw(new Map(clips.map((c,i)=>[c.img,c.frames[now[i]].bmp])));
-    const data=g.getImageData(0,0,W,H).data,palette=quantize(data,256);palette.forEach(c=>{if(c[0]>=248&&c[1]>=248&&c[2]>=248)c[0]=c[1]=c[2]=255});
-    dither(data,W);
-    held={palette,index:applyPalette(data,palette),delay:STEP};
-    $('msg').textContent='GIF를 만드는 중이에요… '+Math.round((t+STEP)/total*100>100?100:(t+STEP)/total*100)+'%';await new Promise(r=>setTimeout(r));
-  }
-  flush();gif.finish();
-  save(new Blob([gif.bytes()],{type:'image/gif'}),'pairs.gif');$('msg').textContent='';
-}
-$('png').onclick=()=>capture(false);
-$('gif').onclick=async()=>{if(busy)return;busy=true;try{await capture(true)}catch(e){$('msg').textContent='GIF를 만들지 못했어요. 페어 수를 줄여서 다시 시도해 주세요.'}busy=false};
-(async()=>{
-  let d;
-  try{db=await openDb()}catch(e){}
-  if(db)try{d=await new Promise((ok,no)=>{const r=db.transaction('kv').objectStore('kv').get(KEY);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
-    catch(e){canSave=false;$('msg').textContent='저장해 둔 페어를 읽지 못했어요. 창을 새로고침해 주세요.'}
-  try{apply(d||JSON.parse(localStorage.getItem(KEY)))}catch(e){}
-  render();addEventListener('resize',paint);
-})();
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([s],{type:'text/html'}));
+  link.download=file.name;link.click();
+  $('m').textContent='수정한 파일을 내려받았어요.';$('f').value='';
+};
 </script>
 </body>
 </html>
