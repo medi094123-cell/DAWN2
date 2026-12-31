@@ -277,7 +277,7 @@ function open(p){
   FIELDS.forEach(k=>$(k).value=draft[k]);$('solo').checked=draft.solo;$('nodots').checked=draft.nodots;$('trio').style.display=draft.nodots?'none':'';const banner=frame==='wide'||frame==='tall';$('sololabel').hidden=banner;$('edit').classList.toggle('one',banner||draft.solo);$('edit').dataset.f=frame;$('edit').dataset.round=isRound()?1:0;
   $('edit').replaceChildren(...draft.faces.map((f,n)=>{
     const box=el('div'),view=face(f),file=el('input'),zoom=el('input'),name=el('input');
-    name.placeholder=banner?'두 명을 쓰려면 ‘A x B’처럼 한 번에 적어 주세요':'캐릭터 이름 '+(n+1);name.setAttribute('aria-label',name.placeholder);name.value=f.name||'';name.oninput=()=>f.name=name.value;
+    name.className='cname';name.value=f.name||'';name.oninput=()=>f.name=name.value;
     file.type='file';file.accept='image/*';file.setAttribute('aria-label','얼굴 '+(n+1)+' 이미지');
     zoom.type='range';zoom.min=1;zoom.max=3;zoom.step=.05;zoom.value=f.z;zoom.setAttribute('aria-label','확대');
     const updown=el('input'),zl=el('label','','확대'),ul=el('label','','위아래 이동');
@@ -300,9 +300,12 @@ function open(p){
       f.src=gif?r.result:c.toDataURL('image/webp',.9);f.x=f.y=50;f.z=zoom.value=1;f.dx=f.dy=0;updown.value=fills()?50:0;view.replaceChildren(...face(f).childNodes)};
       img.src=r.result};if(file.files[0])r.readAsDataURL(file.files[0])};
     box.append(view,file,zl,ul,name);return box}));
+  hint();
   $('dlg').showModal();
 }
-$('solo').onchange=e=>$('edit').classList.toggle('one',e.target.checked);
+// 이미지가 1개면 이름 칸 하나에 두 명을 적도록 안내한다
+function hint(){const one=$('edit').classList.contains('one');$('edit').querySelectorAll('.cname').forEach((i,n)=>{i.placeholder=one?'두 명을 쓰려면 ‘A x B’처럼 한 번에 적어 주세요':'캐릭터 이름 '+(n+1);i.setAttribute('aria-label',i.placeholder)})}
+$('solo').onchange=e=>{$('edit').classList.toggle('one',e.target.checked);hint()};
 $('nodots').onchange=e=>$('trio').style.display=e.target.checked?'none':'';
 $('add').onclick=()=>open();
 $('cancel').onclick=()=>$('dlg').close();
