@@ -320,6 +320,9 @@ for(const b of $('frame').children)b.onclick=()=>{frame=b.dataset.f;store();rend
 $('sc').oninput=e=>{colors[frame]=e.target.value;paint()};
 $('sc').onchange=store;
 // 화면에 보이는 배치를 그대로 캔버스에 옮겨 그린다
+const BAYER=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+function dither(d,W){for(let i=0,p=0;i<d.length;i+=4,p++){if((d[i]&d[i+1]&d[i+2])===255)continue;const n=(BAYER[((p/W|0)&7)*8+(p%W&7)]/64-.5)*20;d[i]+=n;d[i+1]+=n;d[i+2]+=n}}
+let busy=false;
 async function capture(asGif){
   const cards=[...$('list').querySelectorAll('article')];
   if(!cards.length){$('msg').textContent='저장할 페어가 없어요. 먼저 페어를 추가해 주세요.';return}
@@ -350,15 +353,17 @@ async function capture(asGif){
     return [{left:r.left-o,top:r.top-o,right:r.right+Math.max(o,d),bottom:r.bottom+Math.max(o,d)}]});
   const x0=Math.min(...rs.map(r=>r.left))-P,y0=Math.min(...rs.map(r=>r.top))-P;
   const w=Math.max(...rs.map(r=>r.right))+P-x0,h=Math.max(...rs.map(r=>r.bottom))+P-y0;
-  const k=asGif?Math.min(1,1000/Math.max(w,h)):Math.min(2,16000/Math.max(w,h),Math.sqrt(16e6/(w*h)));
+  const k=asGif?Math.min(2,3200/Math.max(w,h),Math.sqrt(4e6/(w*h))):Math.min(2,16000/Math.max(w,h),Math.sqrt(16e6/(w*h)));
   const cv=el('canvas');cv.width=w*k;cv.height=h*k;
   const g=cv.getContext('2d');g.scale(k,k);g.translate(-x0,-y0);
   
   const box=(r,rad)=>{g.beginPath();g.roundRect?g.roundRect(r.left,r.top,r.width,r.height,rad):g.rect(r.left,r.top,r.width,r.height)};
   const rad=(c,r)=>c.borderRadius.includes('%')?r.width*parseFloat(c.borderRadius)/100:parseFloat(c.borderRadius)||0;
   const seg=new Intl.Segmenter(),range=document.createRange();
+  const base=cards[0].getBoundingClientRect();
   const draw=pick=>{
-  g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(x0,y0,w,h);
+  const at=cards[0].getBoundingClientRect(),dx=at.left-base.left,dy=at.top-base.top;g.setTransform(k,0,0,k,-(x0+dx)*k,-(y0+dy)*k);g.imageSmoothingQuality='high';
+  g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(x0+dx,y0+dy,w,h);
   for(const e of nodes){
     const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
     g.save();
@@ -403,14 +408,16 @@ async function capture(asGif){
     if(String(now)===key){held.delay+=STEP;continue}
     flush();key=String(now);
     draw(new Map(clips.map((c,i)=>[c.img,c.frames[now[i]].bmp])));
-    const data=g.getImageData(0,0,W,H).data,palette=quantize(data,256);
+    const data=g.getImageData(0,0,W,H).data,palette=quantize(data,256);palette.forEach(c=>{if(c[0]>=248&&c[1]>=248&&c[2]>=248)c[0]=c[1]=c[2]=255});
+    dither(data,W);
     held={palette,index:applyPalette(data,palette),delay:STEP};
+    $('msg').textContent='GIF를 만드는 중이에요… '+Math.round((t+STEP)/total*100>100?100:(t+STEP)/total*100)+'%';await new Promise(r=>setTimeout(r));
   }
   flush();gif.finish();
   save(new Blob([gif.bytes()],{type:'image/gif'}),'pairs.gif');$('msg').textContent='';
 }
 $('png').onclick=()=>capture(false);
-$('gif').onclick=()=>capture(true);
+$('gif').onclick=async()=>{if(busy)return;busy=true;try{await capture(true)}catch(e){$('msg').textContent='GIF를 만들지 못했어요. 페어 수를 줄여서 다시 시도해 주세요.'}busy=false};
 (async()=>{
   let d;
   try{db=await openDb()}catch(e){}
