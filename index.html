@@ -153,7 +153,9 @@ figcaption{font:700 15px var(--head)}
 #list.f-tall[class] .cap small{font-size:max(10px,calc(11cqw*var(--k,.3)))}
 #list.f-tall[class] .cap b{font-size:max(14px,calc(22cqw*var(--k,.3)))}
 #list.f-wide[class] .top{min-height:calc(112cqw*var(--k,.21))}
-#list.f-wide[class] .faces .face{height:calc(170cqw*var(--k,.21))}
+#list.f-wide[class] .faces{position:absolute;top:0;bottom:0;right:0;width:66%;grid-template-rows:minmax(0,1fr);align-items:stretch}
+#list.f-wide[class] figure{height:100%}
+#list.f-wide[class] .faces .face{height:100%}
 #list.f-soft.round .faces{border-radius:50%}
 .edit.one[data-round="1"] .face{border-radius:50%}
 .edit[data-round="1"]:not(.one)>div:first-child .face{border-radius:100% 0 0 100%/50% 0 0 50%}
