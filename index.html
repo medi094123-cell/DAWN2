@@ -48,7 +48,7 @@ figure{margin:0;min-width:0;text-align:center}
 figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere;color:#222228}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--box);border-radius:999px;padding:3px}
-.seg[hidden]{display:none}
+.seg[hidden],.seg button[hidden]{display:none}
 .seg button{display:flex;align-items:center;gap:6px;border-radius:999px;padding:4px 14px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:0 1px 4px #0002}
 #list.h{display:flex;align-items:flex-start;overflow-x:auto;padding:4px 8px 18px}
@@ -163,13 +163,29 @@ figcaption{font:700 15px var(--head)}
 #list.f-tall[class] .row{flex-wrap:nowrap}
 #list.f-tall .row h2{min-width:0}
 #list.f-tall .ico{flex:none;align-self:center;color:var(--ink);font-size:max(12px,calc(17cqw*var(--k,.3)));line-height:1}
+/* 탭 자리는 고정, 고를 게 없으면 ‘없음’ */
+.slot{display:grid}
+.slot>*{grid-area:1/1}
+.slot>[hidden]{display:flex!important;visibility:hidden}
+.slot>.na{display:none;justify-content:center;align-items:center;padding:7px 14px;color:var(--sub)}
+.slot:not(:has(>:not(.na):not([hidden])))>.na{display:flex}
+.slot:has(>#seg){min-width:220px}
+#seg button{flex:1;justify-content:center}
+.seg button[aria-pressed=true]{font-weight:500;text-shadow:.4px 0 0 currentColor}
 </style>
 </head>
 <body>
 <main>
 <header><h1>페어 소개표</h1><button id="png">PNG로 저장</button><button class="main" id="add">페어 추가</button></header>
-<div class="ctrl"><div class="seg" id="seg" role="group" aria-label="정렬"><button type="button" data-l="h">좌우 (가로)</button><button type="button" data-l="v">상하 (세로)</button></div>
-<div class="seg" id="cols" role="group" aria-label="열 수"><button type="button" data-c="2">2열</button><button type="button" data-c="3">3열</button><button type="button" data-c="4">4열</button><button type="button" data-c="5">5열</button></div><div class="seg" id="frame" role="group" aria-label="테두리"><button type="button" data-f="soft">그림자</button><button type="button" data-f="wide">가로 배너</button><button type="button" data-f="tall">세로 배너</button><button type="button" data-f="hard">대각선</button><button type="button" data-f="dash">점선</button><button type="button" data-f="none">없음</button></div><div class="seg" id="names" role="group" aria-label="캐릭터 이름 위치"><button type="button" data-n="below">이름: 이미지 아래</button><button type="button" data-n="side">이름: 페어명 옆</button></div><div class="seg" id="gpos" role="group" aria-label="장르명 위치"><button type="button" data-g="center">장르명: 중앙</button><button type="button" data-g="right">장르명: 오른쪽</button></div><div class="seg" id="shape" role="group" aria-label="그림자 모양"><button type="button" data-h="square">사각</button><button type="button" data-h="round">원형</button></div><div class="seg" id="spos" role="group" aria-label="장르명 위치"><button type="button" data-p="left">장르명: 왼쪽 위</button><button type="button" data-p="right">장르명: 오른쪽 위</button></div><div class="seg" id="gstyle" role="group" aria-label="장르명 모양"><button type="button" data-s="text">장르명: 글자만</button><button type="button" data-s="bar">장르명: 색 막대</button></div><label class="pick" id="sclabel">테두리 색<input type="color" id="sc"></label></div>
+<div class="ctrl"><div class="slot"><div class="seg" id="seg" role="group" aria-label="정렬"><button type="button" data-l="h">좌우 (가로)</button><button type="button" data-l="v">상하 (세로)</button></div><span class="seg na">없음</span></div>
+<div class="slot"><div class="seg" id="cols" role="group" aria-label="열 수"><button type="button" data-c="2">2열</button><button type="button" data-c="3">3열</button><button type="button" data-c="4">4열</button><button type="button" data-c="5">5열</button></div><span class="seg na">없음</span></div>
+<div class="slot"><div class="seg" id="frame" role="group" aria-label="테두리"><button type="button" data-f="soft">그림자</button><button type="button" data-f="wide">가로 배너</button><button type="button" data-f="tall">세로 배너</button><button type="button" data-f="hard">대각선</button><button type="button" data-f="dash">점선</button><button type="button" data-f="none">없음</button></div><span class="seg na">없음</span></div>
+<div class="slot"><div class="seg" id="names" role="group" aria-label="캐릭터 이름 위치"><button type="button" data-n="below">이름: 이미지 아래</button><button type="button" data-n="side">이름: 페어명 옆</button></div><span class="seg na">없음</span></div>
+<div class="slot"><div class="seg" id="gpos" role="group" aria-label="장르명 위치"><button type="button" data-g="center">장르명: 중앙</button><button type="button" data-g="right">장르명: 오른쪽</button></div><div class="seg" id="spos" role="group" aria-label="장르명 위치"><button type="button" data-p="left">장르명: 왼쪽 위</button><button type="button" data-p="right">장르명: 오른쪽 위</button></div><span class="seg na">없음</span></div>
+<div class="slot"><div class="seg" id="shape" role="group" aria-label="그림자 모양"><button type="button" data-h="square">사각</button><button type="button" data-h="round">원형</button></div><span class="seg na">없음</span></div>
+<div class="slot"><div class="seg" id="gstyle" role="group" aria-label="장르명 모양"><button type="button" data-s="text">장르명: 글자만</button><button type="button" data-s="bar">장르명: 색 막대</button></div><span class="seg na">없음</span></div>
+<div class="slot"><label class="pick" id="sclabel">테두리 색<input type="color" id="sc"></label><span class="seg na">없음</span></div>
+</div>
 <nav class="bar" id="filters" aria-label="장르"></nav>
 <p id="msg" role="status"></p>
 <div id="list"></div>
@@ -197,9 +213,12 @@ const fills=()=>['soft','wide','tall'].includes(frame),limit=(v,a,b)=>Math.min(b
 function place(i,f){i.style.objectPosition=i.style.transformOrigin=f.x+'% '+f.y+'%';i.style.transform='translate('+(fills()?0:f.dx||0)+'%,'+(fills()?0:f.dy||0)+'%) scale('+f.z+')'}
 function face(f){const d=el('div','face');if(f.src){const i=el('img');i.src=f.src;i.alt=f.name||'얼굴';place(i,f);d.append(i)}return d}
 const isRound=()=>frame==='soft'&&softShape==='round';
+// 그림자에서는 상하(세로)를 쓰지 않는다
+const shown=()=>frame==='soft'&&layout==='v'?'g':layout;
 function paint(){
+  $('seg').querySelector('[data-l=v]').hidden=frame==='soft';
   $('seg').hidden=$('cols').hidden=frame==='wide'||frame==='tall';
-  const list=$('list');list.className=(frame==='wide'?'v':frame==='tall'?'h':layout)+' f-'+frame+(frame!=='soft'&&genrePos[frame]==='center'?' gc':'')+(genreStyle==='bar'?' gbar-on':'')+(softPos==='right'?' gright':'')+(isRound()?' round':'');
+  const list=$('list');list.className=(frame==='wide'?'v':frame==='tall'?'h':shown())+' f-'+frame+(frame!=='soft'&&genrePos[frame]==='center'?' gc':'')+(genreStyle==='bar'?' gbar-on':'')+(softPos==='right'?' gright':'')+(isRound()?' round':'');
   $('shape').hidden=frame!=='soft';for(const b of $('shape').children)b.setAttribute('aria-pressed',b.dataset.h===softShape);
   $('spos').hidden=frame!=='soft';for(const b of $('spos').children)b.setAttribute('aria-pressed',b.dataset.p===softPos);
   $('gstyle').hidden=frame!=='soft';for(const b of $('gstyle').children)b.setAttribute('aria-pressed',b.dataset.s===genreStyle);
@@ -214,8 +233,8 @@ function paint(){
 function render(){
   paint();
   $('list').style.setProperty('--cols',cols);$('list').style.setProperty('--units',cols*2+1);
-  for(const b of $('cols').children)b.setAttribute('aria-pressed',layout==='g'&&+b.dataset.c===cols);
-  for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.l===layout);
+  for(const b of $('cols').children)b.setAttribute('aria-pressed',shown()==='g'&&+b.dataset.c===cols);
+  for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.l===shown());
   for(const b of $('names').children)b.setAttribute('aria-pressed',b.dataset.n===namePos);
   const genres=[...new Set(pairs.map(p=>p.genre).filter(Boolean))];
   if(!genres.includes(filter))filter='';
