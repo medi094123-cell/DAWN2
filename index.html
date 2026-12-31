@@ -172,7 +172,9 @@ figcaption{font:700 15px var(--head)}
 #list.f-soft .row.side{flex-wrap:nowrap;align-items:baseline;column-gap:6px}
 #list.f-soft .side h2{min-width:0}
 #list.f-soft .side .names{margin:0 0 0 auto;text-align:right;word-break:keep-all}
-#list.f-soft[class] article .names{font-size:max(10px,calc(12.5cqw*var(--k,.3)))}
+#list.f-soft[class] article h2{font-size:max(16px,9cqw)}
+#list.f-soft[class] article .names{font-size:max(11px,5.2cqw)}
+#list.f-soft[class] article figcaption{font-size:max(11px,5.2cqw)}
 #list.f-soft .faces{background:transparent;box-shadow:none;filter:drop-shadow(3px 4px 5px color-mix(in srgb,var(--fc) 80%,transparent))}
 #list.f-soft .face:has(img){background:transparent}
 #list.f-soft .face img{background:#fff}
@@ -208,14 +210,14 @@ figcaption{font:700 15px var(--head)}
 <script>
 const $=id=>document.getElementById(id),KEY='pairs-v1',FIELDS=['genre','title','intro','icon','c1','c2'];
 const BASE={genre:'',title:'',intro:'',icon:'★\uFE0E',solo:false,nodots:false,c1:'#f7cac9',c2:'#d9d2e9'};
-let pairs=[],layout='g',cols=3,frame='soft',colors={soft:'#333333',hard:'#827a75',dash:'#ffb3c1',wide:'#a9c4f0'},filter='',draft,delId,namePos='below',genreStyle='text',softPos='left',softShape='square',genrePos={soft:'right',hard:'center',dash:'right',wide:'right',none:'right'};
-function apply(d){pairs=d?.pairs||[];layout=d?.layout||'g';cols=d?.cols||3;namePos=d?.namePos||'below';genreStyle=d?.genreStyle||'text';softPos=d?.softPos||'left';softShape=d?.softShape||'square';genrePos={...genrePos,...d?.genrePos};frame=d?.frame||(d?.son===false?'none':'soft');colors={...colors,...(d?.sc?{soft:d.sc}:{}),...d?.colors};if(colors.soft==='#a0a0a0')colors.soft='#333333'}
+let pairs=[],layout='g',cols=3,frame='soft',colors={soft:'#333333',hard:'#827a75',dash:'#ffb3c1',wide:'#a9c4f0'},filter='',draft,delId,namePos='below',softName='side',genreStyle='text',softPos='left',softShape='square',genrePos={soft:'right',hard:'center',dash:'right',wide:'right',none:'right'};
+function apply(d){pairs=d?.pairs||[];layout=d?.layout||'g';cols=d?.cols||3;namePos=d?.namePos||'below';softName=d?.softName||'side';genreStyle=d?.genreStyle||'text';softPos=d?.softPos||'left';softShape=d?.softShape||'square';genrePos={...genrePos,...d?.genrePos};frame=d?.frame||(d?.son===false?'none':'soft');colors={...colors,...(d?.sc?{soft:d.sc}:{}),...d?.colors};if(colors.soft==='#a0a0a0')colors.soft='#333333'}
 let db=null,canSave=true;
 const openDb=()=>new Promise((ok,no)=>{const r=indexedDB.open('pairs-db',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const FAIL='저장하지 못했어요. 저장 공간이 찼거나 막혀 있어서, 창을 닫으면 방금 바꾼 내용이 사라져요.';
 function store(){
   if(!canSave){$('msg').textContent=FAIL;return}
-  const data={pairs,layout,cols,frame,colors,namePos,genrePos,genreStyle,softPos,softShape};
+  const data={pairs,layout,cols,frame,colors,namePos,softName,genrePos,genreStyle,softPos,softShape};
   try{
     if(db){const t=db.transaction('kv','readwrite');t.objectStore('kv').put(data,KEY);t.oncomplete=()=>$('msg').textContent='';t.onabort=()=>$('msg').textContent=FAIL}
     else{localStorage.setItem(KEY,JSON.stringify(data));$('msg').textContent=''}
@@ -226,6 +228,7 @@ function btn(text,fn){const b=el('button','',text);b.type='button';b.onclick=fn;
 const fills=()=>['soft','wide','tall'].includes(frame),limit=(v,a,b)=>Math.min(b,Math.max(a,v));
 function place(i,f){i.style.objectPosition=i.style.transformOrigin=f.x+'% '+f.y+'%';i.style.transform='translate('+(fills()?0:f.dx||0)+'%,'+(fills()?0:f.dy||0)+'%) scale('+(fills()?f.z*1.06:f.z)+')'}
 function face(f){const d=el('div','face');if(f.src){const i=el('img');i.src=f.src;i.alt=f.name||'얼굴';place(i,f);d.append(i)}return d}
+const nameAt=()=>frame==='soft'?softName:namePos;
 const isRound=()=>frame==='soft'&&softShape==='round';
 // 그림자에서는 상하(세로)를 쓰지 않는다
 const shown=()=>frame==='soft'&&layout==='v'?'g':layout;
@@ -248,16 +251,16 @@ function render(){
   $('list').style.setProperty('--cols',cols);$('list').style.setProperty('--units',cols*2+1);
   for(const b of $('cols').children)b.setAttribute('aria-pressed',shown()==='g'&&+b.dataset.c===cols);
   for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.l===shown());
-  for(const b of $('names').children)b.setAttribute('aria-pressed',b.dataset.n===namePos);
+  for(const b of $('names').children)b.setAttribute('aria-pressed',b.dataset.n===nameAt());
   const genres=[...new Set(pairs.map(p=>p.genre).filter(Boolean))];
   if(!genres.includes(filter))filter='';
   $('filters').replaceChildren(...(genres.length?['',...genres]:[]).map(g=>{const b=btn(g||'전체',()=>{filter=g;render()});b.setAttribute('aria-pressed',filter===g);return b}));
   $('genres').replaceChildren(...genres.map(g=>new Option(g)));
   $('list').replaceChildren(...pairs.filter(p=>!filter||p.genre===filter).map((raw,n)=>{
     const p={...BASE,...raw},card=el('article'),top=el('div','top'),faces=el('div','faces'),row=el('div','row'),dots=el('span','dots'),acts=el('div','acts');
-    const side=namePos==='side'||frame==='wide'||isRound(),banner=frame==='wide'||frame==='tall',one=banner||p.solo,shown=p.faces.slice(0,one?1:2);
+    const side=nameAt()==='side'||frame==='wide'||isRound(),banner=frame==='wide'||frame==='tall',one=banner||p.solo,shown=p.faces.slice(0,one?1:2);
     faces.classList.toggle('one',one);
-    p.faces.slice(0,one?1:2).forEach(f=>{const g=el('figure');g.append(face(f));if(frame!=='tall'&&!isRound()&&namePos==='below'&&(frame==='soft'?shown:pairs.flatMap(q=>q.faces.slice(0,q.solo?1:2))).some(x=>x.name))g.append(el('figcaption','',f.name||'\u00a0'));faces.append(g)});
+    p.faces.slice(0,one?1:2).forEach(f=>{const g=el('figure');g.append(face(f));if(frame!=='tall'&&!isRound()&&nameAt()==='below'&&(frame==='soft'?shown:pairs.flatMap(q=>q.faces.slice(0,q.solo?1:2))).some(x=>x.name))g.append(el('figcaption','',f.name||'\u00a0'));faces.append(g)});
     top.append(faces,el('i','fade'));
     if(!p.nodots)[p.c1,p.c2].forEach(c=>{const i=el('i');i.style.background=c;if(/^#(f[0-9a-f]){3}$/i.test(c))i.style.border='1px solid #bbb';dots.append(i)});
     if(frame!=='tall')row.append(el('h2','',p.title||'페어 이름'),dots);
@@ -311,7 +314,7 @@ $('add').onclick=()=>open();
 $('cancel').onclick=()=>$('dlg').close();
 $('save').onclick=()=>{FIELDS.forEach(k=>draft[k]=$(k).value.trim());draft.solo=$('solo').checked;draft.nodots=$('nodots').checked;const i=pairs.findIndex(p=>p.id===draft.id);if(i<0){pairs.push(draft);filter=''}else pairs[i]=draft;$('dlg').close();store();render()};
 for(const b of $('seg').children)b.onclick=()=>{layout=b.dataset.l;store();render()};
-for(const b of $('names').children)b.onclick=()=>{namePos=b.dataset.n;store();render()};
+for(const b of $('names').children)b.onclick=()=>{if(frame==='soft')softName=b.dataset.n;else namePos=b.dataset.n;store();render()};
 for(const b of $('shape').children)b.onclick=()=>{softShape=b.dataset.h;store();render()};
 for(const b of $('spos').children)b.onclick=()=>{softPos=b.dataset.p;paint();store()};
 for(const b of $('gstyle').children)b.onclick=()=>{genreStyle=b.dataset.s;paint();store()};
