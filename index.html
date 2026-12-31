@@ -83,17 +83,13 @@ figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere;color:#222228}
 .edit[data-f=wide] .face{aspect-ratio:3/2}
 .edit.one[data-f=wide] .face{aspect-ratio:3}
 
-#list.f-hard{padding-top:18px}
 #list.f-hard .faces{border-radius:8px;margin:0 9px 9px 0;border:1px solid var(--fc);box-shadow:9px 9px 0 var(--fc)}
-#list.f-hard .genre{top:-15px;background:#fff;color:#35251f;border:1px solid var(--fc);border-radius:999px;padding:3px 28px;font-size:15px;box-shadow:4px 4px 0 var(--fc)}
 #list.f-hard .row,#list.f-hard p.intro,#list.f-hard .acts{padding-right:18px}
 
 #list.f-dash .faces{background:transparent;color:var(--ink);gap:24px;padding:10px}
 #list.f-dash figcaption{color:var(--ink);margin-top:12px}
 #list.f-dash .face{background:#fff;border:0;border-radius:50%;padding:6%;outline:3px dashed var(--fc);outline-offset:4px}
 #list.f-dash .faces.one .face{border-radius:12px;padding:8px;height:calc(50cqw - 12px)}
-#list.f-dash:has(.genre) .top{padding-top:32px}
-#list.f-dash .genre{top:0}
 
 #list.f-wide{gap:12px}
 #list.f-wide article{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:minmax(22px,1fr) auto auto minmax(22px,1fr);position:relative}
@@ -135,10 +131,12 @@ figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere;color:#222228}
 button,input,textarea,select,dialog,small,b,::file-selector-button{font-family:var(--head)}
 figcaption{font:700 15px var(--head)}
 .gbar{display:none}
-#list.f-soft:has(.genre) .top{padding-top:28px}
-#list.f-soft .genre{display:flex;gap:7px;left:14px;right:auto;top:0;background:none;color:#999;font-weight:400;padding:0;border-radius:0;font-size:14px;line-height:20px;text-align:left}
-#list.f-soft.gbar-on .gbar{display:block;flex:none;width:5px;background:currentColor}
-#list.f-soft.gright .genre{left:auto;right:14px}
+#list:not(.f-tall):not(.f-wide):has(.genre) .top{padding-top:28px}
+#list:not(.f-tall) .genre{display:flex;gap:7px;left:14px;right:auto;top:0;background:none;color:#999;font-weight:400;padding:0;border-radius:0;font-size:14px;line-height:20px;text-align:left}
+#list.gbar-on .gbar{display:block;flex:none;width:5px;background:currentColor}
+#list.gright .genre{left:auto;right:14px}
+#list.f-hard.gright .genre{right:23px}
+#list.f-wide:has(.genre) article{padding-top:24px}
 /* 카드 너비에 맞춰 글씨도 커지고 작아진다. 기준 크기는 3열일 때 */
 #list article{container-type:inline-size}
 #list[class] article h2{font-size:max(13px,calc(21cqw*var(--k,.3)));line-height:1.4}
@@ -146,8 +144,7 @@ figcaption{font:700 15px var(--head)}
 #list[class] article p.intro{font-size:max(11px,calc(14cqw*var(--k,.3)))}
 #list[class] article figcaption{font-size:max(11px,calc(15cqw*var(--k,.3)))}
 #list[class] article .genre{font-size:max(11px,calc(14cqw*var(--k,.3)));line-height:1.45}
-#list.f-soft:has(.genre) .top{padding-top:max(22px,calc(28cqw*var(--k,.3)))}
-#list.f-dash:has(.genre) .top{padding-top:max(28px,calc(32cqw*var(--k,.3)))}
+#list:not(.f-tall):not(.f-wide):has(.genre) .top{padding-top:max(22px,calc(28cqw*var(--k,.3)))}
 #list.f-tall[class] article h2{font-size:max(12px,calc(17cqw*var(--k,.3)))}
 #list.f-tall[class] article .names{font-size:max(11px,calc(15cqw*var(--k,.3)))}
 #list.f-tall[class] .cap small{font-size:max(10px,calc(11cqw*var(--k,.3)))}
@@ -181,7 +178,7 @@ figcaption{font:700 15px var(--head)}
 <div class="slot"><div class="seg" id="cols" role="group" aria-label="열 수"><button type="button" data-c="2">2열</button><button type="button" data-c="3">3열</button><button type="button" data-c="4">4열</button><button type="button" data-c="5">5열</button></div><span class="seg na">없음</span></div>
 <div class="slot"><div class="seg" id="frame" role="group" aria-label="테두리"><button type="button" data-f="soft">그림자</button><button type="button" data-f="wide">가로 배너</button><button type="button" data-f="tall">세로 배너</button><button type="button" data-f="hard">대각선</button><button type="button" data-f="dash">점선</button><button type="button" data-f="none">없음</button></div><span class="seg na">없음</span></div>
 <div class="slot"><div class="seg" id="names" role="group" aria-label="캐릭터 이름 위치"><button type="button" data-n="below">이름: 이미지 아래</button><button type="button" data-n="side">이름: 페어명 옆</button></div><span class="seg na">없음</span></div>
-<div class="slot"><div class="seg" id="gpos" role="group" aria-label="장르명 위치"><button type="button" data-g="center">장르명: 중앙</button><button type="button" data-g="right">장르명: 오른쪽</button></div><div class="seg" id="spos" role="group" aria-label="장르명 위치"><button type="button" data-p="left">장르명: 왼쪽 위</button><button type="button" data-p="right">장르명: 오른쪽 위</button></div><span class="seg na">없음</span></div>
+<div class="slot"><div class="seg" id="spos" role="group" aria-label="장르명 위치"><button type="button" data-p="left">장르명: 왼쪽 위</button><button type="button" data-p="right">장르명: 오른쪽 위</button></div><span class="seg na">없음</span></div>
 <div class="slot"><div class="seg" id="shape" role="group" aria-label="그림자 모양"><button type="button" data-h="square">사각</button><button type="button" data-h="round">원형</button></div><span class="seg na">없음</span></div>
 <div class="slot"><div class="seg" id="gstyle" role="group" aria-label="장르명 모양"><button type="button" data-s="text">장르명: 글자만</button><button type="button" data-s="bar">장르명: 색 막대</button></div><span class="seg na">없음</span></div>
 <div class="slot"><label class="pick" id="sclabel">테두리 색<input type="color" id="sc"></label><span class="seg na">없음</span></div>
@@ -218,15 +215,14 @@ const shown=()=>frame==='soft'&&layout==='v'?'g':layout;
 function paint(){
   $('seg').querySelector('[data-l=v]').hidden=frame==='soft';
   $('seg').hidden=$('cols').hidden=frame==='wide'||frame==='tall';
-  const list=$('list');list.className=(frame==='wide'?'v':frame==='tall'?'h':shown())+' f-'+frame+(frame!=='soft'&&genrePos[frame]==='center'?' gc':'')+(genreStyle==='bar'?' gbar-on':'')+(softPos==='right'?' gright':'')+(isRound()?' round':'');
+  const list=$('list');list.className=(frame==='wide'?'v':frame==='tall'?'h':shown())+' f-'+frame+(genreStyle==='bar'?' gbar-on':'')+(softPos==='right'?' gright':'')+(isRound()?' round':'');
   $('shape').hidden=frame!=='soft';for(const b of $('shape').children)b.setAttribute('aria-pressed',b.dataset.h===softShape);
-  $('spos').hidden=frame!=='soft';for(const b of $('spos').children)b.setAttribute('aria-pressed',b.dataset.p===softPos);
-  $('gstyle').hidden=frame!=='soft';for(const b of $('gstyle').children)b.setAttribute('aria-pressed',b.dataset.s===genreStyle);
-  for(const b of $('gpos').children)b.setAttribute('aria-pressed',b.dataset.g===genrePos[frame]);
+  $('spos').hidden=frame==='tall';for(const b of $('spos').children)b.setAttribute('aria-pressed',b.dataset.p===softPos);
+  $('gstyle').hidden=frame==='tall';for(const b of $('gstyle').children)b.setAttribute('aria-pressed',b.dataset.s===genreStyle);
   const W=list.clientWidth,ref=frame==='wide'?Math.min(480,W):frame==='tall'?200:innerWidth<600?W:(W-40)/3;
   list.style.setProperty('--k',(100/Math.max(ref,100)).toFixed(4));
   list.style.setProperty('--fc',colors[frame]||'transparent');
-  $('sclabel').hidden=['none','tall','wide'].includes(frame);$('gpos').hidden=frame==='tall'||frame==='soft';if(colors[frame])$('sc').value=colors[frame];
+  $('sclabel').hidden=['none','tall','wide'].includes(frame);if(colors[frame])$('sc').value=colors[frame];
   $('names').hidden=frame==='wide'||frame==='tall'||isRound();
   for(const b of $('frame').children)b.setAttribute('aria-pressed',b.dataset.f===frame);
 }
@@ -255,7 +251,7 @@ function render(){
       top.append(el('i','shade'),cap);
       row.className='row side';row.replaceChildren(...(p.icon&&p.icon!=='[]'?[el('span','ico',p.icon)]:[]),el('h2','',p.icon==='[]'?'['+(p.title||'페어명')+']':p.title||'페어명'),dots);
       if(n%cols===0)card.style.setProperty('--start',Math.floor(n/cols)%2?2:1);
-    }else if(p.genre){const tag=el('span','genre'),bar=el('i','gbar');tag.append(bar,p.genre);top.append(tag)}
+    }else if(p.genre){const tag=el('span','genre'),bar=el('i','gbar');tag.append(bar,p.genre);(frame==='wide'?card:top).append(tag)}
     card.append(top,row,el('p','intro',p.intro),acts);return card}));
   if(!pairs.length)$('list').append(el('p','','아직 페어가 없어요. ‘페어 추가’를 눌러 첫 페어를 넣어 보세요.'));
 }
@@ -296,7 +292,6 @@ $('cancel').onclick=()=>$('dlg').close();
 $('save').onclick=()=>{FIELDS.forEach(k=>draft[k]=$(k).value.trim());draft.solo=$('solo').checked;draft.nodots=$('nodots').checked;const i=pairs.findIndex(p=>p.id===draft.id);if(i<0){pairs.push(draft);filter=''}else pairs[i]=draft;$('dlg').close();store();render()};
 for(const b of $('seg').children)b.onclick=()=>{layout=b.dataset.l;store();render()};
 for(const b of $('names').children)b.onclick=()=>{namePos=b.dataset.n;store();render()};
-for(const b of $('gpos').children)b.onclick=()=>{genrePos[frame]=b.dataset.g;paint();store()};
 for(const b of $('shape').children)b.onclick=()=>{softShape=b.dataset.h;store();render()};
 for(const b of $('spos').children)b.onclick=()=>{softPos=b.dataset.p;paint();store()};
 for(const b of $('gstyle').children)b.onclick=()=>{genreStyle=b.dataset.s;paint();store()};
@@ -314,7 +309,7 @@ $('png').onclick=async()=>{
   const P=32,rs=nodes.filter(e=>e.tagName!=='IMG').flatMap(e=>{
     const r=e.getBoundingClientRect();if(!r.width||!r.height)return [];
     const cs=getComputedStyle(e),o=cs.outlineStyle==='dashed'?parseFloat(cs.outlineWidth)+parseFloat(cs.outlineOffset):0;
-    const d=frame!=='hard'?0:e.classList.contains('faces')?9:e.classList.contains('genre')?4:0;
+    const d=frame!=='hard'?0:e.classList.contains('faces')?9:0;
     return [{left:r.left-o,top:r.top-o,right:r.right+Math.max(o,d),bottom:r.bottom+Math.max(o,d)}]});
   const x0=Math.min(...rs.map(r=>r.left))-P,y0=Math.min(...rs.map(r=>r.top))-P;
   const w=Math.max(...rs.map(r=>r.right))+P-x0,h=Math.max(...rs.map(r=>r.bottom))+P-y0;
@@ -338,7 +333,7 @@ $('png').onclick=async()=>{
     }
     if(e.classList.contains('fade')&&r.width){const gr=g.createLinearGradient(r.left,0,r.right,0);gr.addColorStop(0,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(r.left,r.top,r.width,r.height)}
     if(e.classList.contains('shade')&&r.width){const gr=g.createLinearGradient(0,r.top,0,r.bottom);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.53)');g.fillStyle=gr;g.fillRect(r.left,r.top,r.width,r.height)}
-    const off=frame!=='hard'?0:e.classList.contains('faces')?9:e.classList.contains('genre')?4:0;
+    const off=frame!=='hard'?0:e.classList.contains('faces')?9:0;
     if(off){g.save();g.fillStyle=colors.hard;box(new DOMRect(r.left+off,r.top+off,r.width,r.height),rad(cs,r));g.fill();g.restore()}
     if(cs.backgroundColor!=='rgba(0, 0, 0, 0)'){g.save();if(e.classList.contains('faces')&&frame==='soft'){g.shadowColor=colors.soft+'cc';g.shadowBlur=10*k;g.shadowOffsetX=3*k;g.shadowOffsetY=4*k}g.fillStyle=cs.backgroundColor;box(r,rad(cs,r));g.fill();g.restore()}
     if(cs.outlineStyle==='dashed'){const ow=parseFloat(cs.outlineWidth),d=parseFloat(cs.outlineOffset)+ow/2;g.save();g.setLineDash([ow*2.6,ow*2]);g.lineWidth=ow;g.strokeStyle=cs.outlineColor;box(new DOMRect(r.left-d,r.top-d,r.width+2*d,r.height+2*d),rad(cs,r)+d);g.stroke();g.restore()}
