@@ -168,11 +168,16 @@ figcaption{font:700 15px var(--head)}
 .slot:has(>#seg){min-width:220px}
 #seg button{flex:1;justify-content:center}
 .seg button[aria-pressed=true]{font-weight:500;text-shadow:.4px 0 0 currentColor}
+/* 그림자: 페어명과 캐릭터 이름을 한 줄에, 밑선 맞춤 */
+#list.f-soft .row.side{flex-wrap:nowrap;align-items:baseline;column-gap:6px}
+#list.f-soft .side h2{min-width:0}
+#list.f-soft .side .names{margin:0;text-align:left;word-break:keep-all}
+#list.f-soft[class] article .names{font-size:max(10px,calc(12.5cqw*var(--k,.3)))}
 </style>
 </head>
 <body>
 <main>
-<header><h1>페어 소개표</h1><button id="png">PNG로 저장</button><button class="main" id="add">페어 추가</button></header>
+<header><h1>페어 소개표</h1><button id="png">PNG로 저장</button><button id="gif">GIF로 저장</button><button class="main" id="add">페어 추가</button></header>
 <div class="ctrl"><div class="slot"><div class="seg" id="seg" role="group" aria-label="정렬"><button type="button" data-l="h">좌우 (가로)</button><button type="button" data-l="v">상하 (세로)</button></div><span class="seg na">없음</span></div>
 <div class="slot"><div class="seg" id="cols" role="group" aria-label="열 수"><button type="button" data-c="2">2열</button><button type="button" data-c="3">3열</button><button type="button" data-c="4">4열</button><button type="button" data-c="5">5열</button></div><span class="seg na">없음</span></div>
 <div class="slot"><div class="seg" id="frame" role="group" aria-label="테두리"><button type="button" data-f="soft">그림자</button><button type="button" data-f="wide">가로 배너</button><button type="button" data-f="tall">세로 배너</button><button type="button" data-f="hard">대각선</button><button type="button" data-f="dash">점선</button><button type="button" data-f="none">없음</button></div><span class="seg na">없음</span></div>
@@ -201,8 +206,18 @@ figcaption{font:700 15px var(--head)}
 const $=id=>document.getElementById(id),KEY='pairs-v1',FIELDS=['genre','title','intro','icon','c1','c2'];
 const BASE={genre:'',title:'',intro:'',icon:'★\uFE0E',solo:false,nodots:false,c1:'#f7cac9',c2:'#d9d2e9'};
 let pairs=[],layout='g',cols=3,frame='soft',colors={soft:'#333333',hard:'#827a75',dash:'#ffb3c1',wide:'#a9c4f0'},filter='',draft,delId,namePos='below',genreStyle='text',softPos='left',softShape='square',genrePos={soft:'right',hard:'center',dash:'right',wide:'right',none:'right'};
-try{const d=JSON.parse(localStorage.getItem(KEY));pairs=d?.pairs||[];layout=d?.layout||'g';cols=d?.cols||3;namePos=d?.namePos||'below';genreStyle=d?.genreStyle||'text';softPos=d?.softPos||'left';softShape=d?.softShape||'square';genrePos={...genrePos,...d?.genrePos};frame=d?.frame||(d?.son===false?'none':'soft');colors={...colors,...(d?.sc?{soft:d.sc}:{}),...d?.colors};if(colors.soft==='#a0a0a0')colors.soft='#333333'}catch(e){}
-function store(){try{localStorage.setItem(KEY,JSON.stringify({pairs,layout,cols,frame,colors,namePos,genrePos,genreStyle,softPos,softShape}));$('msg').textContent=''}catch(e){$('msg').textContent='저장하지 못했어요. 저장 공간이 찼거나 막혀 있어서, 창을 닫으면 방금 바꾼 내용이 사라져요.'}}
+function apply(d){pairs=d?.pairs||[];layout=d?.layout||'g';cols=d?.cols||3;namePos=d?.namePos||'below';genreStyle=d?.genreStyle||'text';softPos=d?.softPos||'left';softShape=d?.softShape||'square';genrePos={...genrePos,...d?.genrePos};frame=d?.frame||(d?.son===false?'none':'soft');colors={...colors,...(d?.sc?{soft:d.sc}:{}),...d?.colors};if(colors.soft==='#a0a0a0')colors.soft='#333333'}
+let db=null,canSave=true;
+const openDb=()=>new Promise((ok,no)=>{const r=indexedDB.open('pairs-db',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const FAIL='저장하지 못했어요. 저장 공간이 찼거나 막혀 있어서, 창을 닫으면 방금 바꾼 내용이 사라져요.';
+function store(){
+  if(!canSave){$('msg').textContent=FAIL;return}
+  const data={pairs,layout,cols,frame,colors,namePos,genrePos,genreStyle,softPos,softShape};
+  try{
+    if(db){const t=db.transaction('kv','readwrite');t.objectStore('kv').put(data,KEY);t.oncomplete=()=>$('msg').textContent='';t.onabort=()=>$('msg').textContent=FAIL}
+    else{localStorage.setItem(KEY,JSON.stringify(data));$('msg').textContent=''}
+  }catch(e){$('msg').textContent=FAIL}
+}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function btn(text,fn){const b=el('button','',text);b.type='button';b.onclick=fn;return b}
 const fills=()=>['soft','wide','tall'].includes(frame),limit=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -276,10 +291,10 @@ function open(p){
         if(ox>1)f.x=limit(f.x-mx/ox*100,0,100);if(oy>1)f.y=limit(f.y-my/oy*100,0,100);updown.value=100-f.y}
       else{f.dx=limit((f.dx||0)+mx/W*100,-100,100);f.dy=limit((f.dy||0)+my/H*100,-100,100);updown.value=f.dy}
       redraw()};
-    file.onchange=()=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{
+    file.onchange=()=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const gif=file.files[0].type==='image/gif';
       const s=Math.min(1,($('edit').classList.contains('one')?1200:800)/Math.max(img.width,img.height)),c=el('canvas');c.width=img.width*s;c.height=img.height*s;
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      f.src=c.toDataURL('image/webp',.9);f.x=f.y=50;f.z=zoom.value=1;f.dx=f.dy=0;updown.value=fills()?50:0;view.replaceChildren(...face(f).childNodes)};
+      f.src=gif?r.result:c.toDataURL('image/webp',.9);f.x=f.y=50;f.z=zoom.value=1;f.dx=f.dy=0;updown.value=fills()?50:0;view.replaceChildren(...face(f).childNodes)};
       img.src=r.result};if(file.files[0])r.readAsDataURL(file.files[0])};
     box.append(view,file,zl,ul,name);return box}));
   $('dlg').showModal();
@@ -299,10 +314,27 @@ for(const b of $('frame').children)b.onclick=()=>{frame=b.dataset.f;store();rend
 $('sc').oninput=e=>{colors[frame]=e.target.value;paint()};
 $('sc').onchange=store;
 // 화면에 보이는 배치를 그대로 캔버스에 옮겨 그린다
-$('png').onclick=async()=>{
+async function capture(asGif){
   const cards=[...$('list').querySelectorAll('article')];
   if(!cards.length){$('msg').textContent='저장할 페어가 없어요. 먼저 페어를 추가해 주세요.';return}
   await document.fonts.ready;
+  const moving=asGif?[...$('list').querySelectorAll('article img')].filter(i=>i.src.startsWith('data:image/gif')&&i.offsetWidth):[];
+  let lib,clips;
+  if(asGif){
+    if(!moving.length){$('msg').textContent='움짤(GIF)이 들어간 페어가 없어요. 사진만 있으면 ‘PNG로 저장’을 눌러 주세요.';return}
+    if(!window.ImageDecoder){$('msg').textContent='이 브라우저에서는 GIF 저장이 안 돼요. 크롬이나 엣지에서 열어 주세요.';return}
+    $('msg').textContent='GIF를 만드는 중이에요. 잠시만 기다려 주세요…';
+    try{
+      lib=await import('https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js');
+      clips=await Promise.all(moving.map(async img=>{
+        const dec=new ImageDecoder({data:await(await fetch(img.src)).arrayBuffer(),type:'image/gif'});
+        await dec.tracks.ready;await dec.completed;
+        const frames=[];let total=0;
+        for(let i=0;i<dec.tracks.selectedTrack.frameCount;i++){const {image}=await dec.decode({frameIndex:i});total+=image.duration/1000||100;frames.push({bmp:await createImageBitmap(image),end:total});image.close()}
+        dec.close();return {img,frames,total}}));
+    }catch(e){$('msg').textContent='GIF를 만들지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';return}
+    await new Promise(r=>setTimeout(r,50));
+  }
   const nodes=cards.flatMap(c=>[...c.querySelectorAll('*')].filter(e=>!e.closest('.acts')));
   // 확대한 이미지는 잘려서 안 보이는 부분이 있으니 범위 계산에서 빼고, 점선·그림자가 튀어나온 만큼은 더한다
   const P=32,rs=nodes.filter(e=>e.tagName!=='IMG').flatMap(e=>{
@@ -312,13 +344,15 @@ $('png').onclick=async()=>{
     return [{left:r.left-o,top:r.top-o,right:r.right+Math.max(o,d),bottom:r.bottom+Math.max(o,d)}]});
   const x0=Math.min(...rs.map(r=>r.left))-P,y0=Math.min(...rs.map(r=>r.top))-P;
   const w=Math.max(...rs.map(r=>r.right))+P-x0,h=Math.max(...rs.map(r=>r.bottom))+P-y0;
-  const k=Math.min(2,16000/Math.max(w,h),Math.sqrt(16e6/(w*h)));
+  const k=asGif?Math.min(1,1000/Math.max(w,h)):Math.min(2,16000/Math.max(w,h),Math.sqrt(16e6/(w*h)));
   const cv=el('canvas');cv.width=w*k;cv.height=h*k;
   const g=cv.getContext('2d');g.scale(k,k);g.translate(-x0,-y0);
-  g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(x0,y0,w,h);
+  
   const box=(r,rad)=>{g.beginPath();g.roundRect?g.roundRect(r.left,r.top,r.width,r.height,rad):g.rect(r.left,r.top,r.width,r.height)};
   const rad=(c,r)=>c.borderRadius.includes('%')?r.width*parseFloat(c.borderRadius)/100:parseFloat(c.borderRadius)||0;
   const seg=new Intl.Segmenter(),range=document.createRange();
+  const draw=pick=>{
+  g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(x0,y0,w,h);
   for(const e of nodes){
     const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
     g.save();
@@ -328,7 +362,7 @@ $('png').onclick=async()=>{
       const p=e.parentElement,b=p.getBoundingClientRect(),m=new DOMMatrix(cs.transform==='none'?undefined:cs.transform),o=cs.transformOrigin.split(' ').map(parseFloat),z=m.a;
       const pc=getComputedStyle(p),bl=parseFloat(pc.borderLeftWidth)||0,il=bl+(parseFloat(pc.paddingLeft)||0),it=bl+(parseFloat(pc.paddingTop)||0),inner=new DOMRect(b.left+bl,b.top+bl,b.width-2*bl,b.height-2*bl);box(inner,Math.max(0,rad(pc,b)-bl));g.clip();
       const W=e.offsetWidth,H=e.offsetHeight,f=(cs.objectFit==='cover'?Math.max:Math.min)(W/e.naturalWidth,H/e.naturalHeight),dw=e.naturalWidth*f,dh=e.naturalHeight*f,[px,py]=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100);
-      g.drawImage(e,b.left+il+(W-dw)*px*z+o[0]*(1-z)+m.e,b.top+it+(H-dh)*py*z+o[1]*(1-z)+m.f,dw*z,dh*z);g.restore();continue;
+      g.drawImage(pick.get(e)||e,b.left+il+(W-dw)*px*z+o[0]*(1-z)+m.e,b.top+it+(H-dh)*py*z+o[1]*(1-z)+m.f,dw*z,dh*z);g.restore();continue;
     }
     if(e.classList.contains('fade')&&r.width){const gr=g.createLinearGradient(r.left,0,r.right,0);gr.addColorStop(0,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(r.left,r.top,r.width,r.height)}
     if(e.classList.contains('shade')&&r.width){const gr=g.createLinearGradient(0,r.top,0,r.bottom);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.53)');g.fillStyle=gr;g.fillRect(r.left,r.top,r.width,r.height)}
@@ -338,22 +372,46 @@ $('png').onclick=async()=>{
     if(cs.outlineStyle==='dashed'){const ow=parseFloat(cs.outlineWidth),d=parseFloat(cs.outlineOffset)+ow/2;g.save();g.setLineDash([ow*2.6,ow*2]);g.lineWidth=ow;g.strokeStyle=cs.outlineColor;box(new DOMRect(r.left-d,r.top-d,r.width+2*d,r.height+2*d),rad(cs,r)+d);g.stroke();g.restore()}
     const bw=parseFloat(cs.borderTopWidth);
     if(bw&&cs.borderTopStyle==='solid'){g.lineWidth=bw;g.strokeStyle=cs.borderTopColor;box(new DOMRect(r.left+bw/2,r.top+bw/2,r.width-bw,r.height-bw),Math.max(0,rad(cs,r)-bw/2));g.stroke()}
-    g.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;g.fillStyle=cs.color;g.textBaseline='middle';
+    g.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;g.fillStyle=cs.color;g.textBaseline='alphabetic';const tm=g.measureText('Hg가'),up=tm.fontBoundingBoxAscent,down=tm.fontBoundingBoxDescent;
     for(const t of e.childNodes){
       if(t.nodeType!==3)continue;
       for(const {segment,index} of seg.segment(t.data)){
         if(!segment.trim())continue;
         range.setStart(t,index);range.setEnd(t,index+segment.length);
-        const c=range.getClientRects()[0];if(c)g.fillText(segment,c.left,c.top+c.height/2);
+        const c=range.getClientRects()[0];if(c)g.fillText(segment,c.left,c.top+(c.height-up-down)/2+up);
       }
     }
     g.restore();
   }
-  cv.toBlob(blob=>{if(!blob){$('msg').textContent='PNG를 만들지 못했어요. 장르를 골라 페어 수를 줄여서 다시 시도해 주세요.';return}
-    const a=el('a');a.href=URL.createObjectURL(blob);a.download='pairs.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)},'image/png');
-};
-render();
-addEventListener('resize',paint);
+  };
+  const save=(blob,name)=>{const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+  if(!asGif){draw(new Map());cv.toBlob(blob=>{if(!blob){$('msg').textContent='PNG를 만들지 못했어요. 장르를 골라 페어 수를 줄여서 다시 시도해 주세요.';return}save(blob,'pairs.png')},'image/png');return}
+  // 0.08초 간격으로 장면을 만들고, 바뀌지 않는 장면은 시간만 늘린다 (최대 10초)
+  const {GIFEncoder,quantize,applyPalette}=lib,gif=GIFEncoder(),W=cv.width,H=cv.height,STEP=80;
+  const total=Math.min(10000,Math.max(...clips.map(c=>c.total)));
+  let key,held;
+  const flush=()=>{if(held)gif.writeFrame(held.index,W,H,{palette:held.palette,delay:held.delay})};
+  for(let t=0;t<total;t+=STEP){
+    const now=clips.map(c=>c.frames.findIndex(f=>t%c.total<f.end));
+    if(String(now)===key){held.delay+=STEP;continue}
+    flush();key=String(now);
+    draw(new Map(clips.map((c,i)=>[c.img,c.frames[now[i]].bmp])));
+    const data=g.getImageData(0,0,W,H).data,palette=quantize(data,256);
+    held={palette,index:applyPalette(data,palette),delay:STEP};
+  }
+  flush();gif.finish();
+  save(new Blob([gif.bytes()],{type:'image/gif'}),'pairs.gif');$('msg').textContent='';
+}
+$('png').onclick=()=>capture(false);
+$('gif').onclick=()=>capture(true);
+(async()=>{
+  let d;
+  try{db=await openDb()}catch(e){}
+  if(db)try{d=await new Promise((ok,no)=>{const r=db.transaction('kv').objectStore('kv').get(KEY);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+    catch(e){canSave=false;$('msg').textContent='저장해 둔 페어를 읽지 못했어요. 창을 새로고침해 주세요.'}
+  try{apply(d||JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+  render();addEventListener('resize',paint);
+})();
 </script>
 </body>
 </html>
