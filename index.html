@@ -97,9 +97,9 @@ figcaption{margin-top:6px;font-weight:500;overflow-wrap:anywhere;color:#222228}
 
 #list.f-wide{gap:24px}
 #list.f-wide article{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:minmax(22px,1fr) auto auto minmax(22px,1fr);position:relative}
-#list.f-wide .top{grid-area:1/1/5/3;display:flex;justify-content:flex-end;min-height:112px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#list.f-wide .top{grid-area:1/1/5/3;display:flex;justify-content:flex-end;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 #list.f-wide .faces{width:66%;gap:0;padding:0;background:transparent;border-radius:0}
-#list.f-wide .face{aspect-ratio:auto;height:112px;border-radius:0}
+#list.f-wide .face{aspect-ratio:auto;border-radius:0}
 #list.f-wide figcaption{display:none}
 #list.f-wide .fade{display:block;position:absolute;top:0;bottom:0;left:34%;width:36%;background:linear-gradient(90deg,#fff,#fff0)}
 #list.f-wide .row,#list.f-wide p.intro{position:relative;z-index:2;margin:0;padding:0 4px 0 18px}
@@ -139,6 +139,23 @@ figcaption{font:700 15px var(--head)}
 #list.f-soft .genre{display:flex;gap:7px;left:14px;right:auto;top:0;background:none;color:#999;font-weight:400;padding:0;border-radius:0;font-size:14px;line-height:20px;text-align:left}
 #list.f-soft.gbar-on .gbar{display:block;flex:none;width:5px;background:currentColor}
 #list.f-soft.gright .genre{left:auto;right:14px}
+/* 카드 너비에 맞춰 글씨도 커지고 작아진다 */
+#list article{container-type:inline-size}
+#list[class] article h2{font-size:clamp(14px,6cqw,36px);line-height:1.4}
+#list[class] article .names{font-size:clamp(11px,4.3cqw,26px)}
+#list[class] article p.intro{font-size:clamp(11px,4cqw,24px)}
+#list[class] article figcaption{font-size:clamp(11px,4.3cqw,26px)}
+#list[class] article .genre{font-size:clamp(11px,4cqw,24px);line-height:1.45}
+#list.f-soft:has(.genre) .top{padding-top:clamp(22px,8cqw,44px)}
+#list.f-dash:has(.genre) .top{padding-top:clamp(28px,9cqw,52px)}
+#list.f-tall[class] article h2{font-size:clamp(12px,8cqw,32px)}
+#list.f-tall[class] article .names{font-size:clamp(11px,7cqw,28px)}
+#list.f-tall[class] .cap small{font-size:clamp(10px,5.2cqw,22px)}
+#list.f-tall[class] .cap b{font-size:clamp(14px,10.5cqw,44px)}
+#list.f-wide[class] article h2{font-size:clamp(13px,4.4cqw,34px)}
+#list.f-wide[class] article .names,#list.f-wide[class] article p.intro{font-size:clamp(10px,3.1cqw,24px)}
+#list.f-wide[class] .top{min-height:23.3cqw}
+#list.f-wide[class] .faces .face{height:35.3cqw}
 </style>
 </head>
 <body>
