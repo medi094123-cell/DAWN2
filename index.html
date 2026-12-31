@@ -198,12 +198,13 @@ function place(i,f){i.style.objectPosition=i.style.transformOrigin=f.x+'% '+f.y+
 function face(f){const d=el('div','face');if(f.src){const i=el('img');i.src=f.src;i.alt=f.name||'얼굴';place(i,f);d.append(i)}return d}
 const isRound=()=>frame==='soft'&&softShape==='round';
 function paint(){
-  const list=$('list');list.className=layout+' f-'+frame+(frame!=='soft'&&genrePos[frame]==='center'?' gc':'')+(genreStyle==='bar'?' gbar-on':'')+(softPos==='right'?' gright':'')+(isRound()?' round':'');
+  $('seg').hidden=$('cols').hidden=frame==='wide'||frame==='tall';
+  const list=$('list');list.className=(frame==='wide'?'v':frame==='tall'?'h':layout)+' f-'+frame+(frame!=='soft'&&genrePos[frame]==='center'?' gc':'')+(genreStyle==='bar'?' gbar-on':'')+(softPos==='right'?' gright':'')+(isRound()?' round':'');
   $('shape').hidden=frame!=='soft';for(const b of $('shape').children)b.setAttribute('aria-pressed',b.dataset.h===softShape);
   $('spos').hidden=frame!=='soft';for(const b of $('spos').children)b.setAttribute('aria-pressed',b.dataset.p===softPos);
   $('gstyle').hidden=frame!=='soft';for(const b of $('gstyle').children)b.setAttribute('aria-pressed',b.dataset.s===genreStyle);
   for(const b of $('gpos').children)b.setAttribute('aria-pressed',b.dataset.g===genrePos[frame]);
-  const W=list.clientWidth,ref=frame==='wide'?Math.min(480,W):innerWidth<600?(frame==='tall'?(W-4)/2:W):frame==='tall'?(W-40)/5.5:(W-40)/3;
+  const W=list.clientWidth,ref=frame==='wide'?Math.min(480,W):frame==='tall'?200:innerWidth<600?W:(W-40)/3;
   list.style.setProperty('--k',(100/Math.max(ref,100)).toFixed(4));
   list.style.setProperty('--fc',colors[frame]||'transparent');
   $('sclabel').hidden=['none','tall','wide'].includes(frame);$('gpos').hidden=frame==='tall'||frame==='soft';if(colors[frame])$('sc').value=colors[frame];
