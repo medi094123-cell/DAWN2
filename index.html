@@ -469,5 +469,68 @@ $('gif').onclick=async()=>{if(busy)return;busy=true;try{await capture(true)}catc
   paint();
 })();
 </script>
+<!-- 항목별 글자 크기: </body> 바로 위에 붙여넣기 -->
+<style>
+#list[class] article h2{font-size:calc(max(13px,calc(21cqw*var(--k,.3)))*var(--s-title,1))}
+#list[class] article .names{font-size:calc(max(11px,calc(15cqw*var(--k,.3)))*var(--s-names,1))}
+#list[class] article figcaption{font-size:calc(max(11px,calc(15cqw*var(--k,.3)))*var(--s-names,1))}
+#list[class] article p.intro{font-size:calc(max(11px,calc(14cqw*var(--k,.3)))*var(--s-intro,1))}
+#list[class] article .genre{font-size:calc(max(11px,calc(14cqw*var(--k,.3)))*var(--s-genre,1))}
+#list:not(.f-tall):not(.f-wide):has(.genre) .top{padding-top:calc(max(22px,calc(28cqw*var(--k,.3)))*var(--s-genre,1))}
+#list.f-wide:has(.genre) article{padding-top:calc(24px*var(--s-genre,1))}
+
+#list.f-tall[class] article h2{font-size:calc(max(12px,calc(17cqw*var(--k,.3)))*var(--s-title,1))}
+#list.f-tall .ico{font-size:calc(max(12px,calc(17cqw*var(--k,.3)))*var(--s-title,1))}
+#list.f-tall[class] .cap small{font-size:calc(max(10px,calc(11cqw*var(--k,.3)))*var(--s-genre,1))}
+#list.f-tall[class] .cap b{font-size:calc(max(14px,calc(22cqw*var(--k,.3)))*var(--s-names,1))}
+#list.f-tall[class] article p.intro{font-size:calc(13px*var(--s-intro,1))}
+
+#list.f-soft[class] article h2{font-size:calc(max(15px,calc(7cqw*var(--k,.3) + 6cqw))*var(--s-title,1))}
+#list.f-soft[class] article .names{font-size:calc(max(10.7px,calc(4.17cqw*var(--k,.3) + 3.47cqw))*var(--s-names,1))}
+#list.f-soft[class] article figcaption{font-size:calc(max(11px,calc(5cqw*var(--k,.3) + 3.47cqw))*var(--s-names,1))}
+
+#sizes{margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+#sizes label{display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:6px}
+#sizes output{text-align:right}
+#sizes .end{margin-top:6px}
+</style>
+<script>
+(()=>{
+  const ITEMS={genre:'장르명',title:'페어명',names:'캐릭터 이름',intro:'간단 소개'};
+  const panel=el('div');panel.id='sizes';
+  panel.append(el('b','','글자 크기'));
+  const rows=Object.entries(ITEMS).map(([key,text])=>{
+    const label=el('label'),range=el('input'),out=el('output');
+    range.type='range';range.min=50;range.max=200;range.step=5;
+    range.setAttribute('aria-label',text+' 글자 크기');
+    const show=v=>{range.value=v;out.textContent=range.value+'%'};
+    range.oninput=()=>{draft.sizes[key]=+range.value;show(range.value)};
+    label.append(el('span','',text),range,out);
+    panel.append(label);
+    return {key,show};
+  });
+  const end=el('div','end');
+  end.append(btn('모두 기본값(100%)으로',()=>rows.forEach(r=>{draft.sizes[r.key]=100;r.show(100)})));
+  panel.append(end);
+  $('dlg').insertBefore(panel,$('cancel').parentElement);
+
+  const oldOpen=open;
+  open=p=>{
+    oldOpen(p);
+    draft.sizes={...draft.sizes};
+    rows.forEach(r=>r.show(draft.sizes[r.key]||100));
+  };
+
+  const oldRender=render;
+  render=()=>{
+    oldRender();
+    const visible=pairs.filter(p=>!filter||p.genre===filter);
+    $('list').querySelectorAll(':scope>article').forEach((card,n)=>{
+      for(const key in ITEMS)card.style.setProperty('--s-'+key,(visible[n].sizes?.[key]||100)/100);
+    });
+  };
+  if(pairs.length)render();
+})();
+</script>  
 </body>
 </html>
