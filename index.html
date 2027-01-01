@@ -438,5 +438,28 @@ $('gif').onclick=async()=>{if(busy)return;busy=true;try{await capture(true)}catc
   render();addEventListener('resize',paint);
 })();
 </script>
+<style>
+#list[data-nogenre] .genre,#list[data-nogenre] .cap small{display:none!important}
+#list[data-nogenre] article,#list[data-nogenre] .top{padding-top:0!important}
+</style>
+<script>
+(()=>{
+  const seg=el('div','seg'),slot=el('div','slot');
+  let off=false;
+  try{off=localStorage.getItem('pairs-nogenre')==='1'}catch(e){}
+  const b=btn('장르명: 숨기기',()=>{
+    off=!off;
+    try{localStorage.setItem('pairs-nogenre',off?'1':'0')}catch(e){}
+    update();
+  });
+  function update(){
+    $('list').toggleAttribute('data-nogenre',off);
+    b.setAttribute('aria-pressed',off);
+  }
+  seg.append(b);slot.append(seg);
+  $('spos').parentElement.after(slot);
+  update();
+})();
+</script>  
 </body>
 </html>
