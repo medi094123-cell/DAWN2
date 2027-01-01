@@ -444,22 +444,30 @@ $('gif').onclick=async()=>{if(busy)return;busy=true;try{await capture(true)}catc
 </style>
 <script>
 (()=>{
-  const seg=el('div','seg'),slot=el('div','slot');
+  const seg=$('spos'),pos=[...seg.children];
   let off=false;
   try{off=localStorage.getItem('pairs-nogenre')==='1'}catch(e){}
-  const b=btn('장르명: 숨기기',()=>{
-    off=!off;
+  const hide=btn('장르명: 숨기기',()=>set(!off));
+  seg.append(hide);
+  function set(v){
+    off=v;
     try{localStorage.setItem('pairs-nogenre',off?'1':'0')}catch(e){}
-    update();
-  });
-  function update(){
-    $('list').toggleAttribute('data-nogenre',off);
-    b.setAttribute('aria-pressed',off);
+    paint();
   }
-  seg.append(b);slot.append(seg);
-  $('spos').parentElement.after(slot);
-  update();
+  const oldPaint=paint;
+  paint=()=>{
+    oldPaint();
+    seg.hidden=false;
+    for(const b of pos){
+      b.hidden=frame==='tall';
+      if(off)b.setAttribute('aria-pressed',false);
+    }
+    hide.setAttribute('aria-pressed',off);
+    $('list').toggleAttribute('data-nogenre',off);
+  };
+  for(const b of pos)b.addEventListener('click',()=>set(false));
+  paint();
 })();
-</script>  
+</script>
 </body>
 </html>
