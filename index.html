@@ -531,6 +531,45 @@ $('gif').onclick=async()=>{if(busy)return;busy=true;try{await capture(true)}catc
   };
   if(pairs.length)render();
 })();
+</script>
+<!-- 수정창 미리보기: </body> 바로 위(글자 크기 코드 아래)에 붙여넣기 -->
+<style>
+#pvbox{position:sticky;top:-20px;z-index:5;margin:-20px 0 8px;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+#dlg #list{display:block;max-width:100%;margin:0 auto;padding:10px 14px 14px;overflow:visible}
+#dlg #list .acts{display:none}
+</style>
+<script>
+(()=>{
+  const dlg=$('dlg'),main=$('list'),ids=['list','filters','genres'];
+  // 같은 id를 써야 카드 디자인이 미리보기에도 똑같이 적용된다
+  const wrap=el('div'),view=el('div'),nav=el('nav'),data=el('datalist');
+  wrap.id='pvbox';view.id='list';nav.id='filters';nav.hidden=true;data.id='genres';
+  wrap.append(view,nav,data);
+  dlg.prepend(wrap);
+
+  const draw=()=>{
+    if(!dlg.open)return;
+    const d={...draft,solo:$('solo').checked,nodots:$('nodots').checked};
+    FIELDS.forEach(k=>d[k]=$(k).value.trim());
+    const k=main.style.getPropertyValue('--k');
+    const w=main.querySelector('article')?.offsetWidth||(frame==='tall'?200:340);
+    view.style.zoom=1;view.style.width=(w+28)+'px';
+    const real=ids.map($),keepPairs=pairs,keepFilter=filter;
+    real.forEach((e,i)=>e.id='real-'+ids[i]);
+    try{pairs=[d];filter='';render();view.style.setProperty('--k',k)}
+    finally{real.forEach((e,i)=>e.id=ids[i]);pairs=keepPairs;filter=keepFilter}
+    view.style.zoom=Math.min(1,innerHeight*.38/view.offsetHeight);
+  };
+  let queued;
+  const update=()=>{cancelAnimationFrame(queued);queued=requestAnimationFrame(draw)};
+  ['input','change','click'].forEach(t=>dlg.addEventListener(t,update));
+  // 이미지 넣기·끌어서 옮기기도 바로 반영
+  new MutationObserver(update).observe($('edit'),{subtree:true,childList:true,attributes:true});
+  dlg.addEventListener('close',()=>view.replaceChildren());
+
+  const oldOpen=open;
+  open=p=>{oldOpen(p);dlg.scrollTop=0;update()};
+})();
 </script>  
 </body>
 </html>
